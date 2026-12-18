@@ -1,0 +1,6 @@
+{
+  "name": "Hadash Vision Technologies Ltd",
+  "description": "Digital out-of-home LED advertising management, screen network booking, supply, installation, and maintenance in Nairobi, Kenya.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

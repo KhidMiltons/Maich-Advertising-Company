@@ -1,0 +1,106 @@
+import { COMPANY_INFO } from '../data/seedData';
+import type { AppView } from '../types/domain';
+import { BrandMark } from './BrandMark';
+
+interface FooterProps {
+  onNavigateView: (view: AppView) => void;
+  onJumpToSection: (sectionId: string) => void;
+}
+
+export function Footer({ onNavigateView, onJumpToSection }: FooterProps) {
+  const handleLink = (sectionId: string) => {
+    onNavigateView('site');
+    window.setTimeout(() => onJumpToSection(sectionId), 60);
+  };
+
+  return (
+    <footer className="bg-[#0B1018] text-slate-300">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-8 border-b border-[#232D3D] pb-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="lg:col-span-2">
+            <div className="flex items-center gap-2.5 font-display text-lg font-bold text-white">
+              <BrandMark className="h-6 w-6" />
+              <span>{COMPANY_INFO.legalName}</span>
+            </div>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-400">
+              {COMPANY_INFO.tagline} Digital out-of-home advertising, LED
+              billboard management, screen supply, installation, and technical
+              maintenance across Kenya.
+            </p>
+          </div>
+
+          <div>
+            <h3 className="font-display text-sm font-semibold text-white">Navigation</h3>
+            <ul className="mt-3 space-y-2 text-sm">
+              <li>
+                <button
+                  type="button"
+                  onClick={() => handleLink('screens')}
+                  className="text-slate-400 hover:text-white"
+                >
+                  LED Screen Network
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => handleLink('services')}
+                  className="text-slate-400 hover:text-white"
+                >
+                  Services & Supply
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => handleLink('campaigns')}
+                  className="text-slate-400 hover:text-white"
+                >
+                  Installations
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigateView('console')}
+                  className="text-slate-400 hover:text-white"
+                >
+                  Client & Ops Console
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-display text-sm font-semibold text-white">Nairobi Office</h3>
+            <address className="mt-3 space-y-1.5 text-sm not-italic text-slate-400">
+              <p>{COMPANY_INFO.buildingAddress}</p>
+              <p>{COMPANY_INFO.streetAddress}</p>
+              <p>{COMPANY_INFO.postalAddress}</p>
+              <p className="pt-1 font-mono text-xs text-slate-300 tabular-nums">
+                {COMPANY_INFO.phones.join(' · ')}
+              </p>
+              <p>
+                <a
+                  href={`mailto:${COMPANY_INFO.email}`}
+                  className="text-sky-400 hover:underline"
+                >
+                  {COMPANY_INFO.email}
+                </a>
+              </p>
+            </address>
+          </div>
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
+          <p>
+            © {new Date().getFullYear()} {COMPANY_INFO.legalName}. All rights reserved.
+          </p>
+          <p className="font-mono tabular-nums">
+            Business Reg. {COMPANY_INFO.registrationNo} · {COMPANY_INFO.city}
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
