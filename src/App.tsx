@@ -31,8 +31,8 @@ export default function App() {
   };
 
   const handleBookClick = (screenId?: string) => {
-    setPreselectedMode('campaign');
-    setPreselectedServiceTitle(undefined);
+    setPreselectedMode(store.screens.length > 0 ? 'campaign' : 'service');
+    setPreselectedServiceTitle(store.screens.length > 0 ? undefined : 'Outdoor Ad Campaign');
     if (screenId) {
       setPreselectedScreenId(screenId);
     }
@@ -46,7 +46,11 @@ export default function App() {
 
   const handleRequestService = (serviceTitle: string) => {
     setPreselectedServiceTitle(serviceTitle);
-    setPreselectedMode(serviceTitle.toLowerCase().includes('ad management') ? 'campaign' : 'service');
+    setPreselectedMode(
+      serviceTitle.toLowerCase().includes('ad management') && store.screens.length > 0
+        ? 'campaign'
+        : 'service',
+    );
     if (activeView !== 'site') {
       setActiveView('site');
       window.setTimeout(() => jumpToSection('contact'), 90);
