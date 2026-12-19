@@ -73,7 +73,17 @@ export function Footer({ onNavigateView, onJumpToSection }: FooterProps) {
               </p>
               <p>
                 <a
-                  href={`mailto:${COMPANY_INFO.email}`}
+                  href="https://wa.me/254718264262?text=Hello%20Hadash%20Vision%2C%20I%20would%20like%20to%20make%20an%20enquiry."
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-sky-400 hover:underline"
+                >
+                  WhatsApp our team
+                </a>
+              </p>
+              <p>
+                <a
+                  href={`mailto:${COMPANY_INFO.email}`
                   className="text-sky-400 hover:underline"
                 >
                   {COMPANY_INFO.email}
