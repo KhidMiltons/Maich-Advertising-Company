@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { COMPANY_INFO } from '../data/seedData';
-import type { Campaign, LedScreen, ServiceTicket, ServiceType } from '../types/domain';
+import type { Campaign, LedScreen, ServiceType } from '../types/domain';
 import {
   calculateCampaignPricing,
   formatCompactNumber,
@@ -17,16 +17,7 @@ interface BookingContactSectionProps {
   preselectedScreenId?: string;
   preselectedMode?: 'campaign' | 'service';
   preselectedServiceTitle?: string;
-  onSubmitBooking: (
-    payload: Omit<Campaign, 'id' | 'referenceCode' | 'createdAt' | 'playsLogged' | 'status'>,
-  ) => Campaign;
-  onSubmitTicket: (
-    payload: Omit<ServiceTicket, 'id' | 'referenceCode' | 'status' | 'createdAt'>,
-  ) => ServiceTicket;
-  onOpenConsoleTab: (tab: 'campaigns' | 'tickets') => void;
 }
-
-const CREATIVE_ACCENTS = ['#0284C7', '#C99214', '#0F766E', '#1D4ED8', '#B91C1C'];
 
 function getDefaultStartDate(): string {
   const date = new Date();
@@ -40,9 +31,6 @@ export function BookingContactSection({
   preselectedScreenId,
   preselectedMode,
   preselectedServiceTitle,
-  onSubmitBooking,
-  onSubmitTicket,
-  onOpenConsoleTab,
 }: BookingContactSectionProps) {
   const [mode, setMode] = useState<'campaign' | 'service'>('campaign');
 
@@ -61,7 +49,7 @@ export function BookingContactSection({
   const [includeVat, setIncludeVat] = useState(true);
   const [notes, setNotes] = useState('');
   const [bookingErrors, setBookingErrors] = useState<Record<string, string>>({});
-  const [confirmedCampaign, setConfirmedCampaign] = useState<Campaign | null>(null);
+  const [campaignEmailUrl, setCampaignEmailUrl] = useState<string | null>(null);
 
   // Hardware / Maintenance service inquiry state
   const [svcName, setSvcName] = useState('');
@@ -71,13 +59,13 @@ export function BookingContactSection({
   const [svcLocation, setSvcLocation] = useState('');
   const [svcDescription, setSvcDescription] = useState('');
   const [svcErrors, setSvcErrors] = useState<Record<string, string>>({});
-  const [confirmedTicket, setConfirmedTicket] = useState<ServiceTicket | null>(null);
+  const [serviceEmailUrl, setServiceEmailUrl] = useState<string | null>(null);
 
   useEffect(() => {
     if (preselectedScreenId && screens.some((s) => s.id === preselectedScreenId)) {
       setMode('campaign');
       setScreenId(preselectedScreenId);
-      setConfirmedCampaign(null);
+      setCampaignEmailUrl(null);
     }
   }, [preselectedScreenId, screens]);
 
@@ -152,35 +140,28 @@ export function BookingContactSection({
     }
 
     setBookingErrors({});
-    const accent = CREATIVE_ACCENTS[campaigns.length % CREATIVE_ACCENTS.length];
-    const created = onSubmitBooking({
-      clientName: clientName.trim(),
-      contactPerson: contactPerson.trim(),
-      email: email.trim(),
-      phone: phone.trim(),
-      brandTitle: brandTitle.trim(),
-      creativeHeadline: creativeHeadline.trim() || brandTitle.trim(),
-      creativeSubline: creativeSubline.trim() || `${durationWeeks}-week display campaign on ${selectedScreen.name}.`,
-      creativeAccent: accent,
-      screenId: selectedScreen.id,
-      slots,
-      durationWeeks,
-      startDate,
-      includeVat,
-      totalKes: estimate.totalKes,
-      estimatedImpressions: estimate.estimatedImpressions,
-      notes: notes.trim() || undefined,
-    });
-
-    setConfirmedCampaign(created);
-    setClientName('');
-    setContactPerson('');
-    setEmail('');
-    setPhone('');
-    setBrandTitle('');
-    setCreativeHeadline('');
-    setCreativeSubline('');
-    setNotes('');
+    const subject = `Campaign enquiry — ${brandTitle.trim()}`;
+    const body = [
+      'Hadash Vision campaign enquiry',
+      '',
+      `Company / client: ${clientName.trim()}`,
+      `Contact person: ${contactPerson.trim()}`,
+      `Email: ${email.trim()}`,
+      `Phone: ${phone.trim()}`,
+      `Campaign / brand: ${brandTitle.trim()}`,
+      `Creative headline: ${creativeHeadline.trim() || 'Not specified'}`,
+      `Screen: ${selectedScreen.name} (${selectedScreen.code})`,
+      `Preferred start date: ${startDate}`,
+      `Loop slots: ${slots}`,
+      `Duration: ${durationWeeks} weeks`,
+      `VAT included in estimate: ${includeVat ? 'Yes' : 'No'}`,
+      `Indicative total: ${formatKes(estimate.totalKes)}`,
+      `Estimated impressions: ${estimate.estimatedImpressions.toLocaleString('en-KE')}`,
+      `Notes: ${notes.trim() || 'None'}`,
+      '',
+      'Please confirm availability, final pricing and campaign terms.',
+    ].join('\\n');
+    setCampaignEmailUrl(`mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
   };
 
   const handleTicketSubmit = (e: React.FormEvent) => {
@@ -199,22 +180,18 @@ export function BookingContactSection({
     }
 
     setSvcErrors({});
-    const created = onSubmitTicket({
-      clientName: svcName.trim(),
-      email: svcEmail.trim(),
-      phone: svcPhone.trim(),
-      serviceType: svcType,
-      screenLocation: svcLocation.trim(),
-      priority: svcType === 'Maintenance & Support' ? 'Urgent' : 'Standard',
-      description: svcDescription.trim(),
-    });
-
-    setConfirmedTicket(created);
-    setSvcName('');
-    setSvcEmail('');
-    setSvcPhone('');
-    setSvcLocation('');
-    setSvcDescription('');
+    const subject = `${svcType} enquiry — ${svcName.trim()}`;
+    const body = [
+      'Hadash Vision service enquiry',
+      '',
+      `Service required: ${svcType}`,
+      `Name / organisation: ${svcName.trim()}`,
+      `Email: ${svcEmail.trim()}`,
+      `Phone: ${svcPhone.trim()}`,
+      `Site / screen location: ${svcLocation.trim()}`,
+      `Project details: ${svcDescription.trim()}`,
+    ].join('\\n');
+    setServiceEmailUrl(`mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
   };
 
   return (
@@ -225,7 +202,7 @@ export function BookingContactSection({
             Plan a campaign or request an LED quote.
           </h2>
           <p className="mt-3 text-base text-slate-600">
-            Explore the campaign and service request experience. This preview is not connected to live request processing; please contact our team directly until secure submissions are enabled.
+            Prepare a campaign or project enquiry for the Hadash Vision team. Your email app will open with the details for you to review and send; this preview does not store or transmit form entries.
           </p>
         </div>
 
@@ -267,43 +244,23 @@ export function BookingContactSection({
           {/* Left Form Column */}
           <div className="min-w-0 rounded-lg border border-[#E2E6EC] bg-white p-6 sm:p-8 lg:col-span-7">
             {mode === 'campaign' ? (
-              confirmedCampaign ? (
-                <div className="py-4" data-testid="booking-confirmation">
-                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
-                    <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
+              campaignEmailUrl ? (
+                <div className="py-4" data-testid="booking-email-draft">
+                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-sky-50 text-[#0369A1]">
+                    <Mail className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <h3 className="mt-4 font-display text-2xl font-bold text-[#0B1018]">
-                    Campaign request preview
+                    Campaign email draft is ready
                   </h3>
-                  <p className="mt-2 text-sm text-slate-600">
-                    Reference{' '}
-                    <span className="font-mono font-semibold text-[#0B1018]">
-                      {confirmedCampaign.referenceCode}
-                    </span>{' '}
-                    has been recorded for{' '}
-                    <span className="font-medium text-[#0B1018]">
-                      {confirmedCampaign.clientName}
-                    </span>{' '}
-                    with a projected total of{' '}
-                    <span className="font-mono font-semibold text-[#0B1018] tabular-nums">
-                      {formatKes(confirmedCampaign.totalKes)}
-                    </span>
-                    .
+                  <p className="mt-2 text-sm leading-6 text-slate-600">
+                    Your details have been prepared in an email addressed to Hadash Vision. Nothing has been sent or stored by this preview. Review the message in your email app and press Send to contact the team.
                   </p>
                   <div className="mt-6 flex flex-wrap items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() => onOpenConsoleTab('campaigns')}
-                      className="h-10 rounded-md bg-[#0369A1] px-5 text-sm font-semibold text-white hover:bg-[#075985]"
-                    >
-                      View in Console
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setConfirmedCampaign(null)}
-                      className="h-10 rounded-md border border-[#E2E6EC] px-4 text-sm font-medium text-[#0B1018] hover:bg-slate-50"
-                    >
-                      Book Another Screen
+                    <a href={campaignEmailUrl} className="inline-flex h-10 items-center justify-center rounded-md bg-[#0369A1] px-5 text-sm font-semibold text-white hover:bg-[#075985]">
+                      Open email draft
+                    </a>
+                    <button type="button" onClick={() => setCampaignEmailUrl(null)} className="h-10 rounded-md border border-[#E2E6EC] px-4 text-sm font-medium text-[#0B1018] hover:bg-slate-50">
+                      Edit details
                     </button>
                   </div>
                 </div>
@@ -314,7 +271,7 @@ export function BookingContactSection({
                   </div>
                   <h3 className="mt-4 font-display text-xl font-bold text-[#0B1018]">Campaign inventory is being prepared</h3>
                   <p className="mt-2 max-w-lg text-sm leading-6 text-slate-600">
-                    We are verifying screen locations, available airtime and rates before publishing them. Send us your campaign brief and our team will prepare a tailored proposal.
+                    Screen locations, available airtime and rates are being verified before publication. You can still send the team a campaign brief to request a tailored proposal.
                   </p>
                   <button
                     type="button"
@@ -571,40 +528,27 @@ export function BookingContactSection({
                     type="submit"
                     className="inline-flex h-11 w-full items-center justify-center rounded-md bg-[#0369A1] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#075985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] focus-visible:ring-offset-2 sm:w-auto"
                   >
-                    Submit Campaign Booking
+                    Prepare campaign email
                   </button>
                 </form>
               )
-            ) : confirmedTicket ? (
-              <div className="py-4" data-testid="ticket-confirmation">
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
-                  <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
+            ) : serviceEmailUrl ? (
+              <div className="py-4" data-testid="service-email-draft">
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-sky-50 text-[#0369A1]">
+                  <Mail className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <h3 className="mt-4 font-display text-2xl font-bold text-[#0B1018]">
-                  Service request logged.
+                  Your enquiry email is ready
                 </h3>
-                <p className="mt-2 text-sm text-slate-600">
-                  Ticket{' '}
-                  <span className="font-mono font-semibold text-[#0B1018]">
-                    {confirmedTicket.referenceCode}
-                  </span>{' '}
-                  for <span className="font-medium text-[#0B1018]">{confirmedTicket.serviceType}</span>{' '}
-                  is currently shown in this browser preview only and has not been sent to Hadash Vision.
+                <p className="mt-2 text-sm leading-6 text-slate-600">
+                  We have prepared your details in an email to Hadash Vision. This preview does not transmit or store your information. Review the email and press Send in your email app.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => onOpenConsoleTab('tickets')}
-                    className="h-10 rounded-md bg-[#0369A1] px-5 text-sm font-semibold text-white hover:bg-[#075985]"
-                  >
-                    Open Service Queue
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setConfirmedTicket(null)}
-                    className="h-10 rounded-md border border-[#E2E6EC] px-4 text-sm font-medium text-[#0B1018] hover:bg-slate-50"
-                  >
-                    Submit Another Request
+                  <a href={serviceEmailUrl} className="inline-flex h-10 items-center justify-center rounded-md bg-[#0369A1] px-5 text-sm font-semibold text-white hover:bg-[#075985]">
+                    Open email draft
+                  </a>
+                  <button type="button" onClick={() => setServiceEmailUrl(null)} className="h-10 rounded-md border border-[#E2E6EC] px-4 text-sm font-medium text-[#0B1018] hover:bg-slate-50">
+                    Edit details
                   </button>
                 </div>
               </div>
@@ -720,7 +664,7 @@ export function BookingContactSection({
                   type="submit"
                   className="inline-flex h-11 w-full items-center justify-center rounded-md bg-[#0369A1] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#075985] sm:w-auto"
                 >
-                  Request Technical Quote
+                  Prepare enquiry email
                 </button>
               </form>
             )}
