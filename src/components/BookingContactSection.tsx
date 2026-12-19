@@ -193,7 +193,7 @@ export function BookingContactSection({
       `Phone: ${svcPhone.trim()}`,
       `Site / screen location: ${svcLocation.trim()}`,
       `Project details: ${svcDescription.trim()}`,
-    ].join('\\n');
+    ].join('\n');
     setServiceEmailUrl(`mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
   };
 
