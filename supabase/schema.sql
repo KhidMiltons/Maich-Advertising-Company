@@ -42,6 +42,7 @@ create table if not exists public.screens (
 create table if not exists public.campaign_requests (
   id uuid primary key default gen_random_uuid(),
   reference_code text not null unique,
+  client_user_id uuid references auth.users(id) on delete set null,
   client_name text not null,
   contact_person text not null,
   email text not null,
@@ -146,12 +147,40 @@ create policy "Users read own profile or admin reads all" on public.profiles
   for select to authenticated
   using (id = (select auth.uid()) or (select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
 
+create policy "Users create own profile" on public.profiles
+  for insert to authenticated
+  with check (id = (select auth.uid()));
+
+create policy "Users update own profile" on public.profiles
+  for update to authenticated
+  using (id = (select auth.uid()))
+  with check (id = (select auth.uid()));
+
+create policy "Admins manage profiles" on public.profiles
+  for all to authenticated
+  using ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
+  with check ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+
 -- Anonymous visitors may submit requests, but cannot read or enumerate submissions.
 create policy "Public may submit campaign requests" on public.campaign_requests
-  for insert to anon, authenticated with check (status = 'Pending' and reviewed_by is null and reviewed_at is null);
+  for insert to anon
+  with check (client_user_id is null and status = 'Pending' and reviewed_by is null and reviewed_at is null);
+
+create policy "Signed-in clients submit campaign requests" on public.campaign_requests
+  for insert to authenticated
+  with check (client_user_id = (select auth.uid()) and status = 'Pending' and reviewed_by is null and reviewed_at is null);
+
+create policy "Clients read own campaign requests" on public.campaign_requests
+  for select to authenticated
+  using (client_user_id = (select auth.uid()));
 
 create policy "Public may submit service requests" on public.service_requests
-  for insert to anon, authenticated with check (status = 'Open' and assigned_to is null and client_user_id is null);
+  for insert to anon
+  with check (status = 'Open' and assigned_to is null and client_user_id is null);
+
+create policy "Signed-in clients submit service requests" on public.service_requests
+  for insert to authenticated
+  with check (status = 'Open' and assigned_to is null and client_user_id = (select auth.uid()));
 
 -- Client data is scoped by auth.uid(); trusted admins manage all operational records.
 create policy "Clients read own campaigns and admins read all" on public.campaigns
