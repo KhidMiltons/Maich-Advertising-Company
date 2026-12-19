@@ -76,10 +76,7 @@ export default function App() {
       {activeView === 'site' ? (
         <main className="min-w-0 flex-1">
           <HeroSection
-            screens={store.screens}
-            campaigns={store.campaigns}
             onBookClick={() => handleBookClick()}
-            onOpenConsole={() => handleOpenConsoleTab('overview')}
             onBrowseScreens={() => jumpToSection('screens')}
           />
 
