@@ -55,11 +55,11 @@ export function validateBookingForm(
   if (!values.screenId) {
     errors.screenId = 'Select an LED screen location.';
   }
-  if (!Number.isFinite(values.durationWeeks) || values.durationWeeks < 1 || values.durationWeeks > 52) {
-    errors.durationWeeks = 'Duration must be between 1 and 52 weeks.';
+  if (!Number.isInteger(values.durationWeeks) || values.durationWeeks < 1 || values.durationWeeks > 52) {
+    errors.durationWeeks = 'Duration must be a whole number between 1 and 52 weeks.';
   }
-  if (!Number.isFinite(values.slots) || values.slots < 1) {
-    errors.slots = 'Select at least 1 loop slot.';
+  if (!Number.isInteger(values.slots) || values.slots < 1) {
+    errors.slots = 'Select a whole number of at least 1 loop slot.';
   } else if (values.slots > availableSlots) {
     errors.slots =
       availableSlots <= 0
@@ -68,6 +68,13 @@ export function validateBookingForm(
   }
   if (!values.startDate) {
     errors.startDate = 'Choose a preferred campaign start date.';
+  } else {
+    const selectedDate = new Date(`${values.startDate}T00:00:00`);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    if (Number.isNaN(selectedDate.getTime()) || selectedDate < today) {
+      errors.startDate = 'Choose today or a future campaign start date.';
+    }
   }
 
   return {
