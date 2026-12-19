@@ -211,14 +211,13 @@ export function BookingContactSection({
 
         {/* Mode toggle */}
         <div
-          role="tablist"
-          aria-label="Booking or inquiry type"
+          role="group"
+          aria-label="Choose enquiry type"
           className="mt-8 inline-flex max-w-full flex-wrap rounded-lg bg-[#E9EDF2] p-1"
         >
           <button
-            role="tab"
             type="button"
-            aria-selected={mode === 'campaign'}
+            aria-pressed={mode === 'campaign'}
             onClick={() => setMode('campaign')}
             className={`shrink-0 whitespace-nowrap rounded-md px-4 py-2 text-sm font-semibold transition-colors ${
               mode === 'campaign'
@@ -229,9 +228,8 @@ export function BookingContactSection({
             Book Ad Campaign
           </button>
           <button
-            role="tab"
             type="button"
-            aria-selected={mode === 'service'}
+            aria-pressed={mode === 'service'}
             onClick={() => setMode('service')}
             className={`shrink-0 whitespace-nowrap rounded-md px-4 py-2 text-sm font-semibold transition-colors ${
               mode === 'service'
@@ -248,7 +246,7 @@ export function BookingContactSection({
           <div className="min-w-0 rounded-lg border border-[#E2E6EC] bg-white p-6 sm:p-8 lg:col-span-7">
             {mode === 'campaign' ? (
               campaignEmailUrl ? (
-                <div className="py-4" data-testid="booking-email-draft">
+                <div className="py-4" role="status" aria-live="polite" data-testid="booking-email-draft">
                   <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-sky-50 text-[#0369A1]">
                     <Mail className="h-5 w-5" aria-hidden="true" />
                   </div>
@@ -536,7 +534,7 @@ export function BookingContactSection({
                 </form>
               )
             ) : serviceEmailUrl ? (
-              <div className="py-4" data-testid="service-email-draft">
+              <div className="py-4" role="status" aria-live="polite" data-testid="service-email-draft">
                 <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-sky-50 text-[#0369A1]">
                   <Mail className="h-5 w-5" aria-hidden="true" />
                 </div>
