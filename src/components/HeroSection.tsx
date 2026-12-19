@@ -5,17 +5,13 @@ import { SafeImage } from './SafeImage';
 
 interface HeroSectionProps {
   screens: LedScreen[];
-  campaigns: Campaign[];
   onBookClick: () => void;
-  onOpenConsole: () => void;
   onBrowseScreens: () => void;
 }
 
 export function HeroSection({
   screens,
-  campaigns,
   onBookClick,
-  onOpenConsole,
   onBrowseScreens,
 }: HeroSectionProps) {
 
@@ -35,10 +31,9 @@ export function HeroSection({
               </h1>
 
               <p className="mt-5 max-w-[54ch] text-base leading-relaxed text-slate-600 sm:text-lg">
-                Hadash Vision Technologies Ltd runs digital out-of-home campaigns
-                across managed LED billboards, and supplies, installs, and
-                maintains indoor and outdoor LED display systems for businesses,
-                venues, and brands across Kenya.
+                Hadash Vision Technologies Ltd focuses on digital out-of-home advertising
+                and LED display solutions, including screen sourcing, installation
+                planning and technical support for businesses and venues.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -87,7 +82,7 @@ export function HeroSection({
                   onClick={onBrowseScreens}
                   className="pointer-events-auto shrink-0 whitespace-nowrap text-xs font-semibold text-[#E5B32E] underline-offset-4 hover:underline"
                 >
-                  View screen availability
+                  Explore screen information
                 </button>
               </div>
             </div>
