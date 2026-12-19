@@ -202,12 +202,12 @@ create policy "Admins manage campaigns" on public.campaigns
   using ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
   with check ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
 
-create policy "Clients read own service requests and admins manage all" on public.service_requests
+create policy "Clients read own service requests" on public.service_requests
   for select to authenticated
-  using (client_user_id = (select auth.uid()) or (select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+  using (client_user_id = (select auth.uid()));
 
-create policy "Admins update service requests" on public.service_requests
-  for update to authenticated
+create policy "Admins manage service requests" on public.service_requests
+  for all to authenticated
   using ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
   with check ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
 
