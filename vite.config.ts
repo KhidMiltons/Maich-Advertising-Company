@@ -6,9 +6,11 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    // GitHub Pages serves this repository beneath its project path. Local builds and
-    // future custom-domain deployments continue to use the root path.
-    base: process.env.GITHUB_ACTIONS === 'true' ? '/Maich-Advertising-Company/' : '/',
+    // GitHub Pages supplies its actual base path at build time. This supports both
+    // the repository preview URL and a future custom domain at the domain root.
+    base: process.env.VITE_BASE_PATH
+      ? `${process.env.VITE_BASE_PATH.replace(/\\/$/, '')}/`
+      : '/',
     plugins: [
       react(),
       tailwindcss(),
