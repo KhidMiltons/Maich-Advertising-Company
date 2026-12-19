@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { INITIAL_CAMPAIGNS, INITIAL_SCREENS, INITIAL_TICKETS } from '../data/seedData';
 import type {
   Campaign,
@@ -10,44 +10,12 @@ import type {
 } from '../types/domain';
 import { generateReferenceCode } from '../utils/pricing';
 
-const STORAGE_KEYS = {
-  screens: 'hadash_vision_screens_v3',
-  campaigns: 'hadash_vision_campaigns_v3',
-  tickets: 'hadash_vision_tickets_v3',
-};
-
-function readStorage<T>(key: string, fallback: T): T {
-  try {
-    const raw = window.localStorage.getItem(key);
-    if (!raw) return fallback;
-    const parsed = JSON.parse(raw) as T;
-    if (!Array.isArray(parsed)) return fallback;
-    return parsed;
-  } catch {
-    return fallback;
-  }
-}
-
-function writeStorage<T>(key: string, value: T): void {
-  try {
-    window.localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    // Ignore storage quota errors in restricted sandboxes
-  }
-}
-
 export function useHadashStore() {
-  const [screens, setScreens] = useState<LedScreen[]>(() =>
-    readStorage(STORAGE_KEYS.screens, INITIAL_SCREENS),
-  );
+  const [screens, setScreens] = useState<LedScreen[]>(INITIAL_SCREENS);
   // Enquiry records stay in memory only until the secure backend is connected.
   // Do not persist visitor contact details in public-browser localStorage.
   const [campaigns, setCampaigns] = useState<Campaign[]>(INITIAL_CAMPAIGNS);
   const [tickets, setTickets] = useState<ServiceTicket[]>(INITIAL_TICKETS);
-
-  useEffect(() => {
-    writeStorage(STORAGE_KEYS.screens, screens);
-  }, [screens]);
 
   const addCampaign = useCallback(
     (
