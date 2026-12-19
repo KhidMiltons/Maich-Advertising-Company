@@ -58,6 +58,35 @@ export function ServicesAndProof({ onRequestService }: ServicesAndProofProps) {
         </div>
       </section>
 
+      <section className="border-b border-[#E2E6EC] bg-[#F6F7F9] py-16 lg:py-20" aria-labelledby="approach-heading">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0369A1]">A clear process</p>
+              <h2 id="approach-heading" className="mt-3 balance-text font-display text-3xl font-bold tracking-tight text-[#0B1018] sm:text-4xl">
+                From first conversation to a display that works.
+              </h2>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600">
+                Every project starts with understanding the audience, location and technical requirements. We then shape a practical proposal around the brief.
+              </p>
+            </div>
+            <div className="grid gap-6 sm:grid-cols-3 lg:col-span-7">
+              {[
+                { number: '01', title: 'Understand', body: 'Share your campaign goals, site details or display requirements.' },
+                { number: '02', title: 'Plan', body: 'Review the recommended format, scope, schedule and quotation.' },
+                { number: '03', title: 'Deliver', body: 'Coordinate the agreed campaign, supply, installation or support.' },
+              ].map((step) => (
+                <div key={step.number} className="border-t-2 border-[#E5B32E] pt-4">
+                  <p className="font-mono text-xs font-semibold text-[#A8790D]">{step.number}</p>
+                  <h3 className="mt-3 font-display text-lg font-semibold text-[#0B1018]">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{step.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Verified project portfolio — populated from approved company records later. */}
       <section id="campaigns" className="scroll-mt-16 border-b border-[#E2E6EC] bg-[#0B1018] py-16 text-white lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
