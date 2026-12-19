@@ -32,9 +32,7 @@ export default function App() {
   const handleBookClick = (screenId?: string) => {
     setPreselectedMode(store.screens.length > 0 ? 'campaign' : 'service');
     setPreselectedServiceTitle(store.screens.length > 0 ? undefined : 'Outdoor Ad Campaign');
-    if (screenId) {
-      setPreselectedScreenId(screenId);
-    }
+    setPreselectedScreenId(screenId);
     if (activeView !== 'site') {
       setActiveView('site');
       window.setTimeout(() => jumpToSection('contact'), 90);
@@ -44,6 +42,7 @@ export default function App() {
   };
 
   const handleRequestService = (serviceTitle: string) => {
+    setPreselectedScreenId(undefined);
     setPreselectedServiceTitle(serviceTitle);
     setPreselectedMode(
       serviceTitle.toLowerCase().includes('ad management') && store.screens.length > 0
@@ -62,6 +61,9 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen w-full min-w-0 flex-col bg-[#F6F7F9] text-[#0B1018]">
+      <a href="#main-content" className="sr-only z-50 rounded-md bg-white px-4 py-2 text-sm font-semibold text-[#0B1018] focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:ring-2 focus:ring-[#0284C7]">
+        Skip to main content
+      </a>
       <Header
         activeView={activeView}
         onNavigateView={(view) => {
@@ -73,7 +75,7 @@ export default function App() {
       />
 
       {activeView === 'site' ? (
-        <main className="min-w-0 flex-1">
+        <main id="main-content" className="min-w-0 flex-1">
           <HeroSection
             onBookClick={() => handleBookClick()}
             onBrowseScreens={() => jumpToSection('screens')}
@@ -97,7 +99,7 @@ export default function App() {
           />
         </main>
       ) : (
-        <main className="flex min-h-[70vh] flex-1 items-center justify-center bg-[#F6F7F9] px-5 py-16">
+        <main id="main-content" className="flex min-h-[70vh flex-1 items-center justify-center bg-[#F6F7F9] px-5 py-16">
           <section className="w-full max-w-xl rounded-xl border border-[#E2E6EC] bg-white p-8 text-center shadow-sm sm:p-10">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-sky-50 text-2xl" aria-hidden="true">🔐</div>
             <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-[#0369A1]">Hadash Vision · Secure Access</p>
