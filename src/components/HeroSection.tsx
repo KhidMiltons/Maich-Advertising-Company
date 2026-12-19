@@ -58,7 +58,7 @@ export function HeroSection({
           {/* Dominant hero media carrier */}
           <div className="relative min-h-[340px] overflow-hidden rounded-lg bg-[#0B1018] lg:col-span-6 lg:min-h-[460px]">
             <SafeImage
-              src="/assets/aistudio/WhatsApp_Image_2026-12-18_at_21.45.11__1__58714aea.jpeg"
+              src={`${import.meta.env.BASE_URL}assets/aistudio/WhatsApp_Image_2026-12-18_at_21.45.11__1__58714aea.jpeg`}
               alt="LED digital advertising display"
               className="h-full w-full object-cover"
               fallbackTitle="LED Advertising Displays"
