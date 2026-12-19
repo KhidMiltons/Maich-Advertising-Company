@@ -1,4 +1,4 @@
-import { CORE_SERVICES, INSTALLATION_HIGHLIGHTS } from '../data/seedData';
+import { CORE_SERVICES } from '../data/seedData';
 
 interface ServicesAndProofProps {
   onRequestService: (serviceTitle: string) => void;
