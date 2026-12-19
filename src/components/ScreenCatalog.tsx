@@ -103,7 +103,7 @@ export function ScreenCatalog({
 
         {/* Interactive segmented filter bar */}
         <div
-          role="tablist"
+          role="group"
           aria-label="Filter screens by format"
           className="mt-8 flex w-fit max-w-full flex-wrap items-center gap-1 rounded-lg bg-[#E9EDF2] p-1"
         >
@@ -112,9 +112,8 @@ export function ScreenCatalog({
             return (
               <button
                 key={category}
-                role="tab"
                 type="button"
-                aria-selected={active}
+                aria-pressed={active}
                 onClick={() => setSelectedCategory(category)}
                 className={`shrink-0 whitespace-nowrap rounded-md px-3.5 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] ${
                   active
