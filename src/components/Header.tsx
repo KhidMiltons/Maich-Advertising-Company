@@ -27,10 +27,6 @@ export function Header({
 
   const handleNavClick = (id: string) => {
     setMobileMenuOpen(false);
-    if (id === 'console') {
-      onNavigateView('console');
-      return;
-    }
     if (activeView !== 'site') {
       onNavigateView('site');
       window.setTimeout(() => onJumpToSection(id), 80);
@@ -65,22 +61,14 @@ export function Header({
           className="hidden items-center gap-7 md:flex"
         >
           {NAV_ITEMS.map((item) => {
-            const isConsoleActive = item.id === 'console' && activeView === 'console';
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => handleNavClick(item.id)}
-                className={`relative shrink-0 whitespace-nowrap py-1 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] focus-visible:ring-offset-2 ${
-                  isConsoleActive
-                    ? 'text-[#0369A1]'
-                    : 'text-slate-600 hover:text-[#0B1018]'
-                }`}
+                className="relative shrink-0 whitespace-nowrap py-1 text-sm font-medium text-slate-600 transition-colors hover:text-[#0B1018] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] focus-visible:ring-offset-2"
               >
                 {item.label}
-                {isConsoleActive && (
-                  <span className="absolute inset-x-0 -bottom-[19px] h-0.5 bg-[#0284C7]" />
-                )}
               </button>
             );
           })}
