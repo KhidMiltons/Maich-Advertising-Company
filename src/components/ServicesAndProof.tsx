@@ -13,7 +13,7 @@ export function ServicesAndProof({ onRequestService }: ServicesAndProofProps) {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <h2 className="balance-text font-display text-3xl font-bold tracking-tight text-[#0B1018] sm:text-4xl">
-                End-to-end LED display & advertising services.
+                LED display and advertising services.
               </h2>
               <p className="mt-4 text-base leading-relaxed text-slate-600">
                 From campaign planning and advertising enquiries to sourcing,
