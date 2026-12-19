@@ -21,7 +21,7 @@ function readStorage<T>(key: string, fallback: T): T {
     const raw = window.localStorage.getItem(key);
     if (!raw) return fallback;
     const parsed = JSON.parse(raw) as T;
-    if (!Array.isArray(parsed) || parsed.length === 0) return fallback;
+    if (!Array.isArray(parsed)) return fallback;
     return parsed;
   } catch {
     return fallback;
