@@ -1,7 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { COMPANY_INFO } from '../data/seedData';
 import type { Campaign, LedScreen } from '../types/domain';
-import { formatCompactNumber } from '../utils/pricing';
 import { SafeImage } from './SafeImage';
 
 interface HeroSectionProps {
@@ -19,13 +18,6 @@ export function HeroSection({
   onOpenConsole,
   onBrowseScreens,
 }: HeroSectionProps) {
-  const activeScreensCount = screens.filter((s) => s.status === 'Active').length;
-  const totalDailyImpressions = screens.reduce((sum, s) => sum + s.dailyImpressions, 0);
-  const monthlyImpressions = totalDailyImpressions * 30;
-  const activeCampaignsCount = campaigns.filter(
-    (c) => c.status === 'Active' || c.status === 'Scheduled',
-  ).length;
-  const totalPlaysLogged = campaigns.reduce((sum, c) => sum + c.playsLogged, 0);
 
   return (
     <section className="border-b border-[#E2E6EC] bg-white">
@@ -75,7 +67,7 @@ export function HeroSection({
           <div className="relative min-h-[340px] overflow-hidden rounded-lg bg-[#0B1018] lg:col-span-6 lg:min-h-[460px]">
             <SafeImage
               src="/assets/aistudio/WhatsApp_Image_2026-12-18_at_21.45.11__1__58714aea.jpeg"
-              alt="Dual-format outdoor urban LED pylon illuminated at a busy commercial intersection"
+              alt="LED digital advertising display"
               className="h-full w-full object-cover"
               fallbackTitle="Urban Dual-Format LED Pylon"
               fallbackSubtitle="Westlands Ring Road"
@@ -84,10 +76,10 @@ export function HeroSection({
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
                   <p className="font-display text-lg font-semibold text-white">
-                    Westlands Ring Road Pylon
+                    Digital LED advertising solutions
                   </p>
                   <p className="mt-0.5 text-xs text-slate-200">
-                    P4.0 Outdoor · 6.0 × 12.0 m · Dual-format intersection display
+                    Outdoor campaigns · Indoor displays · Technical support
                   </p>
                 </div>
                 <button
@@ -102,32 +94,17 @@ export function HeroSection({
           </div>
         </div>
 
-        {/* Full-width 4-column proof strip directly below hero split */}
         <div className="mt-10 grid grid-cols-2 gap-6 border-t border-[#E2E6EC] pt-8 sm:grid-cols-4">
-          <div>
-            <p className="font-display text-2xl font-bold text-[#0B1018] tabular-nums sm:text-3xl">
-              {activeScreensCount} / {screens.length}
-            </p>
-            <p className="mt-1 text-sm text-slate-600">Managed LED screens live</p>
-          </div>
-          <div>
-            <p className="font-display text-2xl font-bold text-[#0B1018] tabular-nums sm:text-3xl">
-              {formatCompactNumber(monthlyImpressions)}
-            </p>
-            <p className="mt-1 text-sm text-slate-600">Est. monthly impressions</p>
-          </div>
-          <div>
-            <p className="font-display text-2xl font-bold text-[#0B1018] tabular-nums sm:text-3xl">
-              {activeCampaignsCount}
-            </p>
-            <p className="mt-1 text-sm text-slate-600">Active & scheduled campaigns</p>
-          </div>
-          <div>
-            <p className="font-display text-2xl font-bold text-[#0B1018] tabular-nums sm:text-3xl">
-              {formatCompactNumber(totalPlaysLogged)}
-            </p>
-            <p className="mt-1 text-sm text-slate-600">Verified ad plays logged</p>
-          </div>
+          {[
+            'Outdoor LED advertising',
+            'Campaign planning & scheduling',
+            'LED supply & installation',
+            'Maintenance & technical support',
+          ].map((service) => (
+            <div key={service} className="border-l-2 border-[#E5B32E] pl-3">
+              <p className="text-sm font-semibold leading-snug text-[#0B1018]">{service}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
