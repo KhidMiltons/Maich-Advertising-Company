@@ -16,9 +16,8 @@ export function ServicesAndProof({ onRequestService }: ServicesAndProofProps) {
                 End-to-end LED display & advertising services.
               </h2>
               <p className="mt-4 text-base leading-relaxed text-slate-600">
-                From booking ad airtime on our managed Nairobi billboards to
-                importing, installing, and servicing your own indoor or outdoor
-                LED screens.
+                From campaign planning and advertising enquiries to sourcing,
+                installing and supporting indoor or outdoor LED display systems.
               </p>
             </div>
 
@@ -93,10 +92,10 @@ export function ServicesAndProof({ onRequestService }: ServicesAndProofProps) {
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#E5B32E]">Project portfolio</p>
             <h2 className="mt-3 balance-text font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Real installations. Verified results.
+              A portfolio built on real work.
             </h2>
             <p className="mt-3 text-base leading-relaxed text-slate-300">
-              We are preparing this portfolio with approved installation photographs, project specifications and client-approved results. We do not publish placeholder projects or unverified performance figures.
+              Approved project photographs, specifications and client-authorised results will appear here as they are cleared for publication.
             </p>
           </div>
           <div className="mt-9 flex flex-col items-start gap-4 rounded-lg border border-[#293445] bg-[#131B27] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
