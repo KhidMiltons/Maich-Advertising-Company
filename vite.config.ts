@@ -9,7 +9,7 @@ export default defineConfig(() => {
     // GitHub Pages supplies its actual base path at build time. This supports both
     // the repository preview URL and a future custom domain at the domain root.
     base: process.env.VITE_BASE_PATH
-      ? `${process.env.VITE_BASE_PATH.replace(/\\/$/, '')}/`
+      ? `${process.env.VITE_BASE_PATH.replace(/\/$/, '')}/`
       : '/',
     plugins: [
       react(),
