@@ -87,8 +87,9 @@ export function BookingContactSection({
     }
     if (preselectedServiceTitle) {
       const normalized = preselectedServiceTitle.toLowerCase();
-      if (normalized.includes('ad management')) {
-        setMode('campaign');
+      if (normalized.includes('ad management') || normalized.includes('ad campaign') || normalized.includes('advertising')) {
+        setMode('service');
+        setSvcType('Outdoor Ad Campaign');
       } else if (normalized.includes('supply') || normalized.includes('import')) {
         setMode('service');
         setSvcType('LED Screen Purchase');
@@ -317,7 +318,7 @@ export function BookingContactSection({
                   </p>
                   <button
                     type="button"
-                    onClick={() => setMode('service')}
+                    onClick={() => { setSvcType('Outdoor Ad Campaign'); setMode('service'); }}
                     className="mt-5 inline-flex h-10 items-center justify-center rounded-md bg-[#0369A1] px-5 text-sm font-semibold text-white hover:bg-[#075985]"
                   >
                     Request a tailored quote
