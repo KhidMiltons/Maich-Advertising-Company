@@ -75,10 +75,10 @@ export function ScreenCatalog({
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <h2 className="balance-text font-display text-3xl font-bold tracking-tight text-[#0B1018] sm:text-4xl">
-              Explore our managed LED screen network.
+              LED screen availability
             </h2>
             <p className="mt-3 text-base text-slate-600">
-              Compare resolution, daily traffic, open loop slots, and transparent weekly rates across Nairobi corridors.
+              Verified screen locations, specifications, available airtime and rates will be published here as each listing is confirmed.
             </p>
           </div>
 
