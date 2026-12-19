@@ -19,163 +19,7 @@ export const COMPANY_INFO = {
     'Digital out-of-home advertising services using outdoor LED display screens, alongside the importation, wholesale and retail supply, installation, and maintenance of LED screens and electronic visual display systems.',
 };
 
-export const INITIAL_SCREENS: LedScreen[] = [
-  {
-    id: 'scr-westlands-pylon',
-    code: 'HV-WST-01',
-    name: 'Westlands Ring Road Pylon',
-    corridor: 'Ring Road Westlands',
-    district: 'Westlands',
-    category: 'Urban Facade',
-    status: 'Active',
-    pixelPitch: 'P4.0 Outdoor',
-    dimensionsMeters: '6.0 × 12.0 m',
-    resolutionPx: '1500 × 3000 px',
-    brightnessNits: 7500,
-    brightnessLevelPct: 88,
-    refreshRateHz: 3840,
-    dailyImpressions: 145000,
-    weeklyRateKes: 95000,
-    spotDurationSec: 15,
-    maxSlots: 10,
-    operatingHours: '05:30 – 23:30 EAT',
-    facingDirection: 'Dual-format Westbound & Southbound',
-    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-18_at_21.45.11__1__58714aea.jpeg',
-    imageAlt: 'Dual-format urban LED pylon standing between modern commercial towers',
-    specNotes:
-      'IP65 weather-sealed high-contrast SMD cabinets with ambient light sensors for automatic daytime and twilight dimming.',
-    installedAt: '2025-02-14',
-  },
-  {
-    id: 'scr-cbd-monopole',
-    code: 'HV-CBD-02',
-    name: 'Tom Mboya Commercial Monopole',
-    corridor: 'Tom Mboya Street',
-    district: 'Nairobi CBD',
-    category: 'Outdoor Billboard',
-    status: 'Active',
-    pixelPitch: 'P6.0 Outdoor',
-    dimensionsMeters: '8.0 × 4.0 m',
-    resolutionPx: '1332 × 666 px',
-    brightnessNits: 7000,
-    brightnessLevelPct: 92,
-    refreshRateHz: 3840,
-    dailyImpressions: 192000,
-    weeklyRateKes: 82000,
-    spotDurationSec: 15,
-    maxSlots: 12,
-    operatingHours: '06:00 – 23:00 EAT',
-    facingDirection: 'Eastbound Pedestrian & Matatu Traffic',
-    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-18_at_21.45.10__1__b0b71ca6.jpeg',
-    imageAlt: 'Wide outdoor LED billboard mounted on a steel monopole above commercial storefronts under a clear blue sky',
-    specNotes:
-      'High-brightness front-service outdoor screen positioned above street-level retail with 160-degree horizontal viewing angle.',
-    installedAt: '2024-11-08',
-  },
-  {
-    id: 'scr-auditorium-stage',
-    code: 'HV-STG-03',
-    name: 'Central Auditorium Triple Wall',
-    corridor: 'Ngong Road Event Corridor',
-    district: 'Kilimani',
-    category: 'Indoor Stage',
-    status: 'Active',
-    pixelPitch: 'P2.5 Indoor',
-    dimensionsMeters: '10.0 × 4.0 m (+ 2 wings)',
-    resolutionPx: '4000 × 1600 px',
-    brightnessNits: 1200,
-    brightnessLevelPct: 75,
-    refreshRateHz: 3840,
-    dailyImpressions: 24000,
-    weeklyRateKes: 68000,
-    spotDurationSec: 20,
-    maxSlots: 6,
-    operatingHours: 'Event Scheduled (07:00 – 22:00)',
-    facingDirection: 'Full Main Hall & Camera Broadcast',
-    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-18_at_21.45.10_94feffdc.jpeg',
-    imageAlt: 'Indoor auditorium equipped with a wide central LED stage screen and two flanking side LED displays',
-    specNotes:
-      'Flicker-free broadcast refresh rate engineered for conferences, worship centers, and live-streamed brand launches.',
-    installedAt: '2025-05-22',
-  },
-  {
-    id: 'scr-rooftop-corner',
-    code: 'HV-EST-04',
-    name: 'Eastleigh Junction Rooftop Screen',
-    corridor: '1st Avenue & Juja Road',
-    district: 'Eastleigh',
-    category: 'Retail & Corner',
-    status: 'Active',
-    pixelPitch: 'P5.0 Outdoor',
-    dimensionsMeters: '4.5 × 4.0 m',
-    resolutionPx: '900 × 800 px',
-    brightnessNits: 6800,
-    brightnessLevelPct: 84,
-    refreshRateHz: 3840,
-    dailyImpressions: 118000,
-    weeklyRateKes: 54000,
-    spotDurationSec: 15,
-    maxSlots: 10,
-    operatingHours: '06:00 – 22:30 EAT',
-    facingDirection: 'Corner Retail & Signalized Junction',
-    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-18_at_21.45.09_0dfb9bbb.jpeg',
-    imageAlt: 'Corner rooftop LED billboard illuminated with a motorcycle campaign at dusk',
-    specNotes:
-      'Square-format rooftop cabinet optimized for high-frequency retail promotions, telecom offers, and motorcycle dealers.',
-    installedAt: '2025-01-19',
-  },
-  {
-    id: 'scr-upperhill-wrap',
-    code: 'HV-UPH-05',
-    name: 'Upper Hill Curved Facade',
-    corridor: 'Hospital Road & Kenyatta Ave Link',
-    district: 'Upper Hill',
-    category: 'Urban Facade',
-    status: 'Scheduled',
-    pixelPitch: 'P4.0 Curved',
-    dimensionsMeters: '14.0 × 9.0 m',
-    resolutionPx: '3500 × 2250 px',
-    brightnessNits: 8000,
-    brightnessLevelPct: 80,
-    refreshRateHz: 3840,
-    dailyImpressions: 215000,
-    weeklyRateKes: 128000,
-    spotDurationSec: 15,
-    maxSlots: 8,
-    operatingHours: '05:00 – 00:00 EAT',
-    facingDirection: '3-Way Corner Intersection Wrap',
-    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-18_at_21.45.12_232714de.jpeg',
-    imageAlt: 'Large curved corner urban LED digital facade wrapping an intersection surrounded by skyscrapers',
-    specNotes:
-      'Seamless 90-degree curved LED facade built for flagship banking, telco, FMCG, and anamorphic 3D creative campaigns.',
-    installedAt: '2025-09-02',
-  },
-  {
-    id: 'scr-mombasa-road',
-    code: 'HV-MBS-06',
-    name: 'Mombasa Road Expressway Gantry',
-    corridor: 'Mombasa Road — Syokimau / JKIA Approach',
-    district: 'Mombasa Road',
-    category: 'Outdoor Billboard',
-    status: 'Maintenance',
-    pixelPitch: 'P8.0 Highway',
-    dimensionsMeters: '12.0 × 4.5 m',
-    resolutionPx: '1500 × 562 px',
-    brightnessNits: 8200,
-    brightnessLevelPct: 60,
-    refreshRateHz: 3840,
-    dailyImpressions: 260000,
-    weeklyRateKes: 112000,
-    spotDurationSec: 15,
-    maxSlots: 10,
-    operatingHours: '05:00 – 23:30 EAT',
-    facingDirection: 'Outbound & Airport Commuter Lanes',
-    imageAlt: 'Architectural dimension blueprint for the Mombasa Road Expressway highway LED gantry display',
-    specNotes:
-      'High-speed highway readability display currently undergoing scheduled power-distribution calibration and brightness tuning.',
-    installedAt: '2026-01-12',
-  },
-];
+export const INITIAL_SCREENS: LedScreen[] = [];
 
 export const INITIAL_CAMPAIGNS: Campaign[] = [];
 
@@ -212,38 +56,13 @@ export const CORE_SERVICES = [
   },
 ];
 
-export const INSTALLATION_HIGHLIGHTS = [
-  {
-    id: 'case-stage',
-    title: 'Triple-Screen Auditorium Video Wall',
-    category: 'Supply & Installation',
-    location: 'Indoor Event Venue, Nairobi',
-    metric: '3840 Hz broadcast refresh · 3 synchronized LED surfaces',
-    summary:
-      'Designed, supplied, and calibrated a wide central stage backdrop paired with dual wing displays for live services, conferences, and camera broadcasts.',
-    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-18_at_21.45.10_94feffdc.jpeg',
-    imageAlt: 'Live audience inside an auditorium featuring a wide central LED stage screen and two flanking side screens',
-  },
-  {
-    id: 'case-street',
-    title: 'High-Traffic Commercial Monopole',
-    category: 'Outdoor DOOH Network',
-    location: 'Commercial District, Nairobi',
-    metric: '192,000 daily impressions · 17 hrs/day continuous runtime',
-    summary:
-      'Elevated street-facing steel monopole engineered for bright midday sun with automated dimming and multi-brand 15-second loop management.',
-    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-18_at_21.45.10__1__b0b71ca6.jpeg',
-    imageAlt: 'Outdoor LED monopole billboard displaying vivid color graphics against a bright blue sky',
-  },
-  {
-    id: 'case-corner',
-    title: 'Corner Rooftop Retail Campaign Board',
-    category: 'Managed Ad Screen',
-    location: 'Signalized Retail Junction',
-    metric: '118,000 daily views · 99.2% scheduled play delivery',
-    summary:
-      'Square-format corner installation delivering punchy high-frequency loops for automotive dealers, consumer brands, and neighborhood promotions.',
-    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-18_at_21.45.09_0dfb9bbb.jpeg',
-    imageAlt: 'Outdoor rooftop LED billboard playing a vivid dusk advertising campaign above a street corner',
-  },
-];
+export const INSTALLATION_HIGHLIGHTS: Array<{
+  id: string;
+  title: string;
+  category: string;
+  location: string;
+  metric: string;
+  summary: string;
+  imageUrl: string;
+  imageAlt: string;
+}> = [];
