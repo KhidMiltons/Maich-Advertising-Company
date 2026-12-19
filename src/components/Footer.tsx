@@ -59,6 +59,15 @@ export function Footer({ onNavigateView, onJumpToSection }: FooterProps) {
                   Projects
                 </button>
               </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => handleLink('contact')}
+                  className="text-slate-400 hover:text-white"
+                >
+                  Contact
+                </button>
+              </li>
             </ul>
           </div>
 
@@ -68,9 +77,14 @@ export function Footer({ onNavigateView, onJumpToSection }: FooterProps) {
               <p>{COMPANY_INFO.buildingAddress}</p>
               <p>{COMPANY_INFO.streetAddress}</p>
               <p>{COMPANY_INFO.postalAddress}</p>
-              <p className="pt-1 font-mono text-xs text-slate-300 tabular-nums">
-                {COMPANY_INFO.phones.join(' · ')}
-              </p>
+              <div className="flex flex-col gap-1 pt-1 font-mono text-xs text-slate-300 tabular-nums">
+                <a href="tel:+254718264262" className="w-fit hover:text-white hover:underline">
+                  +254 718 264 262
+                </a>
+                <a href="tel:+254793583350" className="w-fit hover:text-white hover:underline">
+                  +254 793 583 350
+                </a>
+              </div>
               <p>
                 <a
                   href="https://wa.me/254718264262?text=Hello%20Hadash%20Vision%2C%20I%20would%20like%20to%20make%20an%20enquiry."
