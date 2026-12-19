@@ -99,7 +99,7 @@ export default function App() {
           />
         </main>
       ) : (
-        <main id="main-content" className="flex min-h-[70vh flex-1 items-center justify-center bg-[#F6F7F9] px-5 py-16">
+        <main id="main-content" className="flex min-h-[70vh] flex-1 items-center justify-center bg-[#F6F7F9] px-5 py-16">
           <section className="w-full max-w-xl rounded-xl border border-[#E2E6EC] bg-white p-8 text-center shadow-sm sm:p-10">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-sky-50 text-2xl" aria-hidden="true">🔐</div>
             <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-[#0369A1]">Hadash Vision · Secure Access</p>
