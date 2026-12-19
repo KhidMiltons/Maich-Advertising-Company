@@ -1,16 +1,13 @@
 import { ArrowRight } from 'lucide-react';
 import { COMPANY_INFO } from '../data/seedData';
-import type { Campaign, LedScreen } from '../types/domain';
 import { SafeImage } from './SafeImage';
 
 interface HeroSectionProps {
-  screens: LedScreen[];
   onBookClick: () => void;
   onBrowseScreens: () => void;
 }
 
 export function HeroSection({
-  screens,
   onBookClick,
   onBrowseScreens,
 }: HeroSectionProps) {
