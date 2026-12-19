@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Monitor } from 'lucide-react';
 
 interface SafeImageProps {
@@ -22,6 +22,7 @@ export function SafeImage({
   fallbackDimensions,
 }: SafeImageProps) {
   const [failed, setFailed] = useState(false);
+  const patternId = `led-grid-${useId().replace(/:/g, '')}`;
 
   if (!src || failed) {
     return (
@@ -36,7 +37,7 @@ export function SafeImage({
           aria-hidden="true"
         >
           <defs>
-            <pattern id="led-grid-pattern" width="24" height="24" patternUnits="userSpaceOnUse">
+            <pattern id={patternId} width="24" height="24" patternUnits="userSpaceOnUse">
               <path
                 d="M 24 0 L 0 0 0 24"
                 fill="none"
@@ -45,7 +46,7 @@ export function SafeImage({
               />
             </pattern>
           </defs>
-          <rect width="100%" height="100%" fill="url(#led-grid-pattern)" />
+          <rect width="100%" height="100%" fill={`url(#${patternId})`} />
         </svg>
         <div className="relative z-10 flex flex-col items-center gap-2.5">
           <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-sky-400/30 bg-sky-500/10 text-sky-300">
@@ -69,6 +70,8 @@ export function SafeImage({
     <img
       src={src}
       alt={alt}
+      loading="lazy"
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}
