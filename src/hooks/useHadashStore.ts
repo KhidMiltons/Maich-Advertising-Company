@@ -11,9 +11,9 @@ import type {
 import { generateReferenceCode } from '../utils/pricing';
 
 const STORAGE_KEYS = {
-  screens: 'hadash_vision_screens_v2',
-  campaigns: 'hadash_vision_campaigns_v2',
-  tickets: 'hadash_vision_tickets_v2',
+  screens: 'hadash_vision_screens_v3',
+  campaigns: 'hadash_vision_campaigns_v3',
+  tickets: 'hadash_vision_tickets_v3',
 };
 
 function readStorage<T>(key: string, fallback: T): T {
