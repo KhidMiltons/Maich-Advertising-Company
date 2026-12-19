@@ -138,6 +138,24 @@ export function ScreenCatalog({
                 ? 'Our team is preparing verified screen locations, specifications, availability and rates. Contact us for a tailored proposal in the meantime.'
                 : 'Try clearing your search term or selecting All Screens to view every location.'}
             </p>
+            {screens.length === 0 && (
+              <div className="mt-5 flex flex-wrap justify-center gap-3">
+                <a
+                  href={`mailto:info@hadashvision.co.ke?subject=${encodeURIComponent('LED screen availability enquiry')}`}
+                  className="inline-flex h-10 items-center justify-center rounded-md bg-[#0369A1] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#075985]"
+                >
+                  Ask about availability
+                </a>
+                <a
+                  href="https://wa.me/254718264262?text=Hello%20Hadash%20Vision%2C%20please%20share%20your%20current%20LED%20screen%20availability."
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex h-10 items-center justify-center rounded-md border border-[#D5E3EA] px-4 text-sm font-semibold text-[#0369A1] transition-colors hover:bg-sky-50"
+                >
+                  WhatsApp the team
+                </a>
+              </div>
+            )}
             {screens.length > 0 && (
               <button
                 type="button"
