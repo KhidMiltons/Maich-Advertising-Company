@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CheckCircle2, Mail, MapPin, Phone } from 'lucide-react';
+import { CheckCircle2, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { COMPANY_INFO } from '../data/seedData';
 import type { Campaign, LedScreen, ServiceTicket, ServiceType } from '../types/domain';
 import {
@@ -258,7 +258,7 @@ export function BookingContactSection({
                 : 'text-slate-600 hover:text-[#0B1018]'
             }`}
           >
-            Supply, Install & Maintenance
+            LED Supply & Support
           </button>
         </div>
 
@@ -620,6 +620,7 @@ export function BookingContactSection({
                       onChange={(e) => setSvcType(e.target.value as ServiceType)}
                       className="mt-1.5 h-10 w-full rounded-md border border-[#E2E6EC] bg-white px-3 text-sm text-[#0B1018] focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20"
                     >
+                      <option value="Outdoor Ad Campaign">Outdoor Advertising Campaign</option>
                       <option value="LED Screen Purchase">LED Screen Supply / Purchase</option>
                       <option value="Installation & Setup">Installation & Setup</option>
                       <option value="Maintenance & Support">Maintenance & Repair Support</option>
@@ -767,6 +768,16 @@ export function BookingContactSection({
                       {COMPANY_INFO.email}
                     </a>
                   </div>
+
+                  <a
+                    href={`https://wa.me/254718264262?text=${encodeURIComponent('Hello Hadash Vision, I would like to discuss an LED display or advertising project.')}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-md border border-[#D5E3EA] px-3 py-2 text-xs font-semibold text-[#0369A1] transition-colors hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7]"
+                  >
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    Chat with us on WhatsApp
+                  </a>
 
                   <div className="flex items-start gap-3">
                     <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#0284C7]" aria-hidden="true" />
