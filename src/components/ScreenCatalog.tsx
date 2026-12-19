@@ -131,21 +131,25 @@ export function ScreenCatalog({
         {filteredScreens.length === 0 ? (
           <div className="mt-8 rounded-lg border border-[#E2E6EC] bg-white p-12 text-center">
             <p className="font-display text-lg font-semibold text-[#0B1018]">
-              No screens match your filter.
+              {screens.length === 0 ? 'Screen inventory is being updated.' : 'No screens match your filter.'}
             </p>
             <p className="mt-2 text-sm text-slate-600">
-              Try clearing your search term or selecting All Screens to view every location.
+              {screens.length === 0
+                ? 'Our team is preparing verified screen locations, specifications, availability and rates. Contact us for a tailored proposal in the meantime.'
+                : 'Try clearing your search term or selecting All Screens to view every location.'}
             </p>
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedCategory('All');
-                setSearchQuery('');
-              }}
-              className="mt-5 inline-flex h-10 items-center justify-center rounded-md border border-[#E2E6EC] bg-white px-4 text-sm font-medium text-[#0B1018] hover:bg-slate-50"
-            >
-              Reset Filters
-            </button>
+            {screens.length > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedCategory('All');
+                  setSearchQuery('');
+                }}
+                className="mt-5 inline-flex h-10 items-center justify-center rounded-md border border-[#E2E6EC] bg-white px-4 text-sm font-medium text-[#0B1018] hover:bg-slate-50"
+              >
+                Reset Filters
+              </button>
+            )}
           </div>
         ) : (
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
