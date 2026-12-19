@@ -6,6 +6,9 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // GitHub Pages serves this repository beneath its project path. Local builds and
+    // future custom-domain deployments continue to use the root path.
+    base: process.env.GITHUB_ACTIONS === 'true' ? '/Maich-Advertising-Company/' : '/',
     plugins: [
       react(),
       tailwindcss(),
