@@ -59,15 +59,6 @@ export function Footer({ onNavigateView, onJumpToSection }: FooterProps) {
                   Installations
                 </button>
               </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigateView('console')}
-                  className="text-slate-400 hover:text-white"
-                >
-                  Client & Ops Console
-                </button>
-              </li>
             </ul>
           </div>
 
