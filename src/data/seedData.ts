@@ -31,28 +31,28 @@ export const CORE_SERVICES = [
     title: 'Outdoor LED Ad Management',
     summary:
       'Campaign planning, media scheduling and coordinated creative placement for brands seeking digital outdoor visibility.',
-    detail: 'Weekly & monthly slots · 15–20 sec HD spots · Same-day upload',
+    detail: 'Campaign briefs · Media planning · Scheduling discussions',
   },
   {
     index: '02.',
     title: 'LED Screen Supply & Importation',
     summary:
       'Sourcing support for indoor and outdoor LED display systems, with guidance on screen format, pixel pitch and project requirements.',
-    detail: 'Display systems · Components · Project specification',
+    detail: 'Indoor & outdoor displays · Specification support · Sourcing',
   },
   {
     index: '03.',
     title: 'Installation & Calibration',
     summary:
       'Installation planning, mounting coordination, system configuration and display calibration for commercial and venue environments.',
-    detail: 'Site assessment · Installation · Configuration',
+    detail: 'Site assessment · Installation coordination · Calibration',
   },
   {
     index: '04.',
-    title: 'Maintenance & Remote Support',
+    title: 'Maintenance & Technical Support',
     summary:
       'Technical support and maintenance planning for LED displays, including fault assessment, component checks and performance troubleshooting.',
-    detail: 'Diagnostics · Preventive care · Repair support',
+    detail: 'Fault assessment · Preventive maintenance planning · Technical support',
   },
 ];
 
