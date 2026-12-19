@@ -76,7 +76,7 @@ export function BookingContactSection({
     if (preselectedMode) {
       setMode(preselectedMode);
     }
-    if (preselectedServiceTitle) {
+    if (preselectedServiceTitle && preselectedMode !== 'campaign') {
       const normalized = preselectedServiceTitle.toLowerCase();
       if (normalized.includes('ad management') || normalized.includes('ad campaign') || normalized.includes('advertising')) {
         setMode('service');
@@ -232,7 +232,7 @@ export function BookingContactSection({
             role="tab"
             type="button"
             aria-selected={mode === 'service'}
-            onClick={() => { setSvcType('Outdoor Ad Campaign'); setMode('service'); }}
+            onClick={() => setMode('service')}
             className={`shrink-0 whitespace-nowrap rounded-md px-4 py-2 text-sm font-semibold transition-colors ${
               mode === 'service'
                 ? 'bg-white text-[#0B1018] shadow-xs'
@@ -648,14 +648,14 @@ export function BookingContactSection({
 
                 <div>
                   <label htmlFor="svc-desc" className="block text-xs font-semibold text-slate-700">
-                    Screen Dimensions, Pitch, or Issue Details
+                    Project Requirements / Details
                   </label>
                   <textarea
                     id="svc-desc"
                     rows={3}
                     value={svcDescription}
                     onChange={(e) => setSvcDescription(e.target.value)}
-                    placeholder="Tell us the approximate size, indoor or outdoor placement, or maintenance issue..."
+                    placeholder="Describe your campaign goals, display size, indoor or outdoor placement, or support request..."
                     className="mt-1.5 w-full rounded-md border border-[#E2E6EC] px-3 py-2 text-sm text-[#0B1018] placeholder:text-slate-400 focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20"
                   />
                   {svcErrors.description && (
