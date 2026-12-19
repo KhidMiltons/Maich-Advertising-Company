@@ -93,7 +93,7 @@ export function Header({
             }}
             className="hidden shrink-0 whitespace-nowrap rounded-md bg-[#0B1018] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#1E293B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] focus-visible:ring-offset-2 sm:inline-flex"
           >
-            Book a Screen
+            Get a Campaign Quote
           </button>
 
           <button
@@ -130,7 +130,7 @@ export function Header({
               }}
               className="mt-2 flex h-11 w-full items-center justify-center rounded-md bg-[#0B1018] px-4 text-sm font-medium text-white hover:bg-[#1E293B]"
             >
-              Book a Screen
+              Get a Campaign Quote
             </button>
           </nav>
         </div>
