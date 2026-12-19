@@ -83,7 +83,7 @@ export function Footer({ onNavigateView, onJumpToSection }: FooterProps) {
               </p>
               <p>
                 <a
-                  href={`mailto:${COMPANY_INFO.email}`
+                  href={`mailto:${COMPANY_INFO.email}`}
                   className="text-sky-400 hover:underline"
                 >
                   {COMPANY_INFO.email}
