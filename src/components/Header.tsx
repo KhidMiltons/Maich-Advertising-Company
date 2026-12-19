@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import type { AppView } from '../types/domain';
 import { BrandMark } from './BrandMark';
@@ -24,6 +24,17 @@ export function Header({
   onBookClick,
 }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileMenuOpen(false);
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen]);
 
   const handleNavClick = (id: string) => {
     setMobileMenuOpen(false);
@@ -91,6 +102,7 @@ export function Header({
             type="button"
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             className="inline-flex h-10 w-10 items-center justify-center rounded-md text-[#0B1018] hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] md:hidden"
           >
@@ -101,7 +113,7 @@ export function Header({
 
       {/* Mobile navigation drawer */}
       {mobileMenuOpen && (
-        <div className="border-t border-[#E2E6EC] bg-white px-4 pb-5 pt-3 md:hidden">
+        <div id="mobile-navigation" className="border-t border-[#E2E6EC] bg-white px-4 pb-5 pt-3 md:hidden">
           <nav aria-label="Main navigation" className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => (
               <button
