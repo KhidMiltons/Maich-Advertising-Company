@@ -1,5 +1,4 @@
 import { CORE_SERVICES, INSTALLATION_HIGHLIGHTS } from '../data/seedData';
-import { SafeImage } from './SafeImage';
 
 interface ServicesAndProofProps {
   onRequestService: (serviceTitle: string) => void;
@@ -59,76 +58,30 @@ export function ServicesAndProof({ onRequestService }: ServicesAndProofProps) {
         </div>
       </section>
 
-      {/* Installations & Proof Section */}
+      {/* Verified project portfolio — populated from approved company records later. */}
       <section id="campaigns" className="scroll-mt-16 border-b border-[#E2E6EC] bg-[#0B1018] py-16 text-white lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <h2 className="balance-text font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Installed displays built for continuous daytime impact.
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#E5B32E]">Project portfolio</p>
+            <h2 className="mt-3 balance-text font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Real installations. Verified results.
             </h2>
-            <p className="mt-3 text-base text-slate-300">
-              Outdoor monopoles, street-corner retail boards, and multi-screen
-              indoor stage installations configured and supported by our team.
+            <p className="mt-3 text-base leading-relaxed text-slate-300">
+              We are preparing this portfolio with approved installation photographs, project specifications and client-approved results. We do not publish placeholder projects or unverified performance figures.
             </p>
           </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
-            {/* Lead wide showcase */}
-            <article className="overflow-hidden rounded-lg border border-[#232D3D] bg-[#131B27] lg:col-span-7">
-              <div className="aspect-[16/10] w-full overflow-hidden bg-[#0E1522]">
-                <SafeImage
-                  src={INSTALLATION_HIGHLIGHTS[0].imageUrl}
-                  alt={INSTALLATION_HIGHLIGHTS[0].imageAlt}
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <div className="p-6">
-                <p className="text-xs text-[#E5B32E]">
-                  {INSTALLATION_HIGHLIGHTS[0].category} · {INSTALLATION_HIGHLIGHTS[0].location}
-                </p>
-                <h3 className="mt-2 font-display text-2xl font-semibold text-white">
-                  {INSTALLATION_HIGHLIGHTS[0].title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                  {INSTALLATION_HIGHLIGHTS[0].summary}
-                </p>
-                <p className="mt-4 font-mono text-xs text-sky-300 tabular-nums">
-                  {INSTALLATION_HIGHLIGHTS[0].metric}
-                </p>
-              </div>
-            </article>
-
-            {/* Stacked secondary installations */}
-            <div className="flex flex-col gap-6 lg:col-span-5">
-              {INSTALLATION_HIGHLIGHTS.slice(1).map((item) => (
-                <article
-                  key={item.id}
-                  className="flex flex-1 flex-col overflow-hidden rounded-lg border border-[#232D3D] bg-[#131B27]"
-                >
-                  <div className="aspect-[16/9] w-full overflow-hidden bg-[#0E1522]">
-                    <SafeImage
-                      src={item.imageUrl}
-                      alt={item.imageAlt}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col p-5">
-                    <p className="text-xs text-[#E5B32E]">
-                      {item.category} · {item.location}
-                    </p>
-                    <h3 className="mt-1.5 font-display text-lg font-semibold text-white">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-slate-300">
-                      {item.summary}
-                    </p>
-                    <p className="mt-auto pt-3 font-mono text-xs text-sky-300 tabular-nums">
-                      {item.metric}
-                    </p>
-                  </div>
-                </article>
-              ))}
+          <div className="mt-9 flex flex-col items-start gap-4 rounded-lg border border-[#293445] bg-[#131B27] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+            <div>
+              <h3 className="font-display text-lg font-semibold text-white">Planning an LED display project?</h3>
+              <p className="mt-1 text-sm text-slate-300">Talk to our team about screen supply, installation or advertising.</p>
             </div>
+            <button
+              type="button"
+              onClick={() => onRequestService('Installation & Setup')}
+              className="inline-flex h-10 shrink-0 items-center justify-center rounded-md bg-[#E5B32E] px-5 text-sm font-semibold text-[#0B1018] transition-colors hover:bg-[#F0C54F]"
+            >
+              Discuss your project
+            </button>
           </div>
         </div>
       </section>
