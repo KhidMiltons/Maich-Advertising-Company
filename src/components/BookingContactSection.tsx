@@ -163,7 +163,7 @@ export function BookingContactSection({
       `Notes: ${notes.trim() || 'None'}`,
       '',
       'Please confirm availability, final pricing and campaign terms.',
-    ].join('\\n');
+    ].join('\n');
     setCampaignEmailUrl(`mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
   };
 
