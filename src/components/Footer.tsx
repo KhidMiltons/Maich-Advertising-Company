@@ -56,7 +56,7 @@ export function Footer({ onNavigateView, onJumpToSection }: FooterProps) {
                   onClick={() => handleLink('campaigns')}
                   className="text-slate-400 hover:text-white"
                 >
-                  Installations
+                  Projects
                 </button>
               </li>
             </ul>
