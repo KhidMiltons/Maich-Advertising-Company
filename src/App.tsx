@@ -7,13 +7,12 @@ import { ScreenCatalog } from './components/ScreenCatalog';
 import { ScreenSpecModal } from './components/ScreenSpecModal';
 import { ServicesAndProof } from './components/ServicesAndProof';
 import { useHadashStore } from './hooks/useHadashStore';
-import type { AppView, ConsoleTab, LedScreen } from './types/domain';
+import type { AppView, LedScreen } from './types/domain';
 
 export default function App() {
   const store = useHadashStore();
 
   const [activeView, setActiveView] = useState<AppView>('site');
-  const [consoleTab, setConsoleTab] = useState<ConsoleTab>('overview');
   const [inspectedScreen, setInspectedScreen] = useState<LedScreen | null>(null);
   const [preselectedScreenId, setPreselectedScreenId] = useState<string | undefined>(undefined);
   const [preselectedMode, setPreselectedMode] = useState<'campaign' | 'service' | undefined>(
@@ -59,11 +58,7 @@ export default function App() {
     jumpToSection('contact');
   };
 
-  const handleOpenConsoleTab = (tab: ConsoleTab) => {
-    setConsoleTab(tab);
-    setActiveView('console');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+
 
   return (
     <div className="flex min-h-screen w-full min-w-0 flex-col bg-[#F6F7F9] text-[#0B1018]">
@@ -99,9 +94,6 @@ export default function App() {
             preselectedScreenId={preselectedScreenId}
             preselectedMode={preselectedMode}
             preselectedServiceTitle={preselectedServiceTitle}
-            onSubmitBooking={(payload) => store.addCampaign(payload, 'Pending')}
-            onSubmitTicket={store.addTicket}
-            onOpenConsoleTab={(tab) => handleOpenConsoleTab(tab)}
           />
         </main>
       ) : (
