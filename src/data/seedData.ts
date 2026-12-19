@@ -14,7 +14,7 @@ export const COMPANY_INFO = {
   streetAddress: 'Mogotio Road, Westlands',
   postalAddress: 'P.O. Box 70907 - 00400, Tom Mboya St',
   registrationNo: 'BN-J9S6VJEJ',
-  businessCardUrl: '/assets/aistudio/WhatsApp_Image_2026-12-18_at_21.44.20_f2c74b1a.jpeg',
+  businessCardUrl: `${import.meta.env.BASE_URL}assets/aistudio/WhatsApp_Image_2026-12-18_at_21.44.20_f2c74b1a.jpeg`,
   natureOfBusiness:
     'Digital out-of-home advertising services using outdoor LED display screens, alongside the importation, wholesale and retail supply, installation, and maintenance of LED screens and electronic visual display systems.',
 };
