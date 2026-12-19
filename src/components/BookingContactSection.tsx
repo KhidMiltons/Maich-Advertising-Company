@@ -306,6 +306,23 @@ export function BookingContactSection({
                     </button>
                   </div>
                 </div>
+              ) : screens.length === 0 ? (
+                <div className="py-5">
+                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-sky-50 text-[#0369A1]" aria-hidden="true">
+                    <Mail className="h-5 w-5" />
+                  </div>
+                  <h3 className="mt-4 font-display text-xl font-bold text-[#0B1018]">Campaign inventory is being prepared</h3>
+                  <p className="mt-2 max-w-lg text-sm leading-6 text-slate-600">
+                    We are verifying screen locations, available airtime and rates before publishing them. Send us your campaign brief and our team will prepare a tailored proposal.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setMode('service')}
+                    className="mt-5 inline-flex h-10 items-center justify-center rounded-md bg-[#0369A1] px-5 text-sm font-semibold text-white hover:bg-[#075985]"
+                  >
+                    Request a tailored quote
+                  </button>
+                </div>
               ) : (
                 <form onSubmit={handleCampaignSubmit} noValidate className="space-y-5">
                   <div>
