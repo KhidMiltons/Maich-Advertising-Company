@@ -13,7 +13,7 @@ interface HeaderProps {
 const NAV_ITEMS = [
   { id: 'screens', label: 'Screens' },
   { id: 'services', label: 'Services' },
-  { id: 'campaigns', label: 'Installations' },
+  { id: 'campaigns', label: 'Projects' },
   { id: 'contact', label: 'Contact' },
 ] as const;
 
@@ -59,7 +59,7 @@ export function Header({
           <span>Hadash Vision</span>
         </button>
 
-        {/* Zone 2: 5 concise single-line text links */}
+        {/* Main section navigation */}
         <nav
           aria-label="Main navigation"
           className="hidden items-center gap-7 md:flex"
