@@ -251,7 +251,7 @@ export function BookingContactSection({
             role="tab"
             type="button"
             aria-selected={mode === 'service'}
-            onClick={() => setMode('service')}
+            onClick={() => { setSvcType('Outdoor Ad Campaign'); setMode('service'); }}
             className={`shrink-0 whitespace-nowrap rounded-md px-4 py-2 text-sm font-semibold transition-colors ${
               mode === 'service'
                 ? 'bg-white text-[#0B1018] shadow-xs'
