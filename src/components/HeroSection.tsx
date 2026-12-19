@@ -47,7 +47,7 @@ export function HeroSection({
                   onClick={onBookClick}
                   className="inline-flex h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-[#0369A1] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#075985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] focus-visible:ring-offset-2"
                 >
-                  <span>Book a Screen</span>
+                  <span>Request a Campaign Quote</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
 
@@ -87,7 +87,7 @@ export function HeroSection({
                   onClick={onBrowseScreens}
                   className="pointer-events-auto shrink-0 whitespace-nowrap text-xs font-semibold text-[#E5B32E] underline-offset-4 hover:underline"
                 >
-                  Explore all {screens.length} screens
+                  View screen availability
                 </button>
               </div>
             </div>
