@@ -224,7 +224,7 @@ export function BookingContactSection({
             Plan a campaign or request an LED quote.
           </h2>
           <p className="mt-3 text-base text-slate-600">
-            Reserve loop airtime with instant KES pricing, or send a hardware supply, installation, or maintenance request directly to our Westlands team.
+            Explore the campaign and service request experience. This preview is not connected to live request processing; please contact our team directly until secure submissions are enabled.
           </p>
         </div>
 
@@ -272,7 +272,7 @@ export function BookingContactSection({
                     <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                   </div>
                   <h3 className="mt-4 font-display text-2xl font-bold text-[#0B1018]">
-                    Campaign reservation submitted.
+                    Campaign request preview
                   </h3>
                   <p className="mt-2 text-sm text-slate-600">
                     Reference{' '}
@@ -588,7 +588,7 @@ export function BookingContactSection({
                     {confirmedTicket.referenceCode}
                   </span>{' '}
                   for <span className="font-medium text-[#0B1018]">{confirmedTicket.serviceType}</span>{' '}
-                  has been assigned to our Nairobi technical desk.
+                  is currently shown in this browser preview only and has not been sent to Hadash Vision.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   <button
