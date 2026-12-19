@@ -69,8 +69,8 @@ export function HeroSection({
               src="/assets/aistudio/WhatsApp_Image_2026-12-18_at_21.45.11__1__58714aea.jpeg"
               alt="LED digital advertising display"
               className="h-full w-full object-cover"
-              fallbackTitle="Urban Dual-Format LED Pylon"
-              fallbackSubtitle="Westlands Ring Road"
+              fallbackTitle="LED Advertising Displays"
+              fallbackSubtitle="Hadash Vision Technologies Ltd"
             />
             <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B1018]/90 via-[#0B1018]/50 to-transparent p-5 sm:p-6">
               <div className="flex flex-wrap items-end justify-between gap-4">
