@@ -30,29 +30,29 @@ export const CORE_SERVICES = [
     index: '01.',
     title: 'Outdoor LED Ad Management',
     summary:
-      'Full-service campaign booking, loop scheduling, peak-hour creative rotation, and proof-of-play reporting across high-traffic Nairobi corridors.',
+      'Campaign planning, media scheduling and coordinated creative placement for brands seeking digital outdoor visibility.',
     detail: 'Weekly & monthly slots · 15–20 sec HD spots · Same-day upload',
   },
   {
     index: '02.',
     title: 'LED Screen Supply & Importation',
     summary:
-      'Wholesale and retail sourcing of IP65 weatherproof outdoor cabinets (P4–P10) and high-refresh indoor video walls (P1.8–P3.9) direct from trusted manufacturers.',
-    detail: 'Turnkey cabinets · Receiving cards · Spare module kits',
+      'Sourcing support for indoor and outdoor LED display systems, with guidance on screen format, pixel pitch and project requirements.',
+    detail: 'Display systems · Components · Project specification',
   },
   {
     index: '03.',
     title: 'Installation & Calibration',
     summary:
-      'Structural steel fabrication, monopole and rooftop rigging, fiber data routing, and color-matched processor calibration for clear daylight visibility.',
-    detail: 'Monopoles · Curved facades · Auditorium triple walls',
+      'Installation planning, mounting coordination, system configuration and display calibration for commercial and venue environments.',
+    detail: 'Site assessment · Installation · Configuration',
   },
   {
     index: '04.',
     title: 'Maintenance & Remote Support',
     summary:
-      'Preventive hardware checks, power-supply diagnostics, brightness scheduling, and rapid fault response to keep client-owned displays running cleanly.',
-    detail: 'On-call technicians · Preventive SLAs · Module servicing',
+      'Technical support and maintenance planning for LED displays, including fault assessment, component checks and performance troubleshooting.',
+    detail: 'Diagnostics · Preventive care · Repair support',
   },
 ];
 
