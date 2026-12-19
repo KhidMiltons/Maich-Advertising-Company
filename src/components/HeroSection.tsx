@@ -59,13 +59,6 @@ export function HeroSection({
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
 
-                <button
-                  type="button"
-                  onClick={onOpenConsole}
-                  className="inline-flex h-12 shrink-0 items-center justify-center whitespace-nowrap rounded-md border border-[#E2E6EC] bg-white px-5 text-sm font-semibold text-[#0B1018] transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] focus-visible:ring-offset-2"
-                >
-                  Open Screen Console
-                </button>
               </div>
             </div>
 
