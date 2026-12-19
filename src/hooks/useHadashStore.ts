@@ -40,24 +40,14 @@ export function useHadashStore() {
   const [screens, setScreens] = useState<LedScreen[]>(() =>
     readStorage(STORAGE_KEYS.screens, INITIAL_SCREENS),
   );
-  const [campaigns, setCampaigns] = useState<Campaign[]>(() =>
-    readStorage(STORAGE_KEYS.campaigns, INITIAL_CAMPAIGNS),
-  );
-  const [tickets, setTickets] = useState<ServiceTicket[]>(() =>
-    readStorage(STORAGE_KEYS.tickets, INITIAL_TICKETS),
-  );
+  // Enquiry records stay in memory only until the secure backend is connected.
+  // Do not persist visitor contact details in public-browser localStorage.
+  const [campaigns, setCampaigns] = useState<Campaign[]>(INITIAL_CAMPAIGNS);
+  const [tickets, setTickets] = useState<ServiceTicket[]>(INITIAL_TICKETS);
 
   useEffect(() => {
     writeStorage(STORAGE_KEYS.screens, screens);
   }, [screens]);
-
-  useEffect(() => {
-    writeStorage(STORAGE_KEYS.campaigns, campaigns);
-  }, [campaigns]);
-
-  useEffect(() => {
-    writeStorage(STORAGE_KEYS.tickets, tickets);
-  }, [tickets]);
 
   const addCampaign = useCallback(
     (
