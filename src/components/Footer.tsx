@@ -23,9 +23,9 @@ export function Footer({ onNavigateView, onJumpToSection }: FooterProps) {
               <span>{COMPANY_INFO.legalName}</span>
             </div>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-400">
-              {COMPANY_INFO.tagline} Digital out-of-home advertising, LED
-              billboard management, screen supply, installation, and technical
-              maintenance across Kenya.
+              {COMPANY_INFO.tagline} Digital out-of-home advertising and LED display solutions, including
+              campaign planning, screen supply, installation coordination and
+              technical support.
             </p>
           </div>
 
