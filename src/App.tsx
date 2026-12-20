@@ -6,6 +6,7 @@ import { HeroSection } from './components/HeroSection';
 import { ScreenCatalog } from './components/ScreenCatalog';
 import { ScreenSpecModal } from './components/ScreenSpecModal';
 import { ServicesAndProof } from './components/ServicesAndProof';
+import { StaffAccess } from './components/StaffAccess';
 import { useHadashStore } from './hooks/useHadashStore';
 import type { AppView, LedScreen } from './types/domain';
 
@@ -99,26 +100,10 @@ export default function App() {
           />
         </main>
       ) : (
-        <main id="main-content" className="flex min-h-[70vh] flex-1 items-center justify-center bg-[#F6F7F9] px-5 py-16">
-          <section className="w-full max-w-xl rounded-xl border border-[#E2E6EC] bg-white p-8 text-center shadow-sm sm:p-10">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-sky-50 text-2xl" aria-hidden="true">🔐</div>
-            <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-[#0369A1]">Hadash Vision · Secure Access</p>
-            <h1 className="mt-3 font-display text-2xl font-bold text-[#0B1018] sm:text-3xl">Operations console is being secured</h1>
-            <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-slate-600">
-              The internal dashboard is temporarily unavailable while account authentication and database permissions are being connected. No operational records are exposed from this page.
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                setActiveView('site');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className="mt-7 inline-flex h-11 items-center justify-center rounded-md bg-[#0369A1] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#075985]"
-            >
-              Return to website
-            </button>
-          </section>
-        </main>
+        <StaffAccess onBackToSite={() => {
+          setActiveView('site');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }} />
       )}
 
       {activeView === 'site' && (
