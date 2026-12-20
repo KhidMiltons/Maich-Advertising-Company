@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { LockKeyhole, LogIn, LogOut, ShieldCheck } from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import { StaffWorkspace, type StaffRole } from './StaffWorkspace';
 
 const STAFF_ROLES = ['admin', 'sales', 'operations', 'technician'] as const;
-type StaffRole = (typeof STAFF_ROLES)[number];
 
 export function StaffAccess({ onBackToSite }: { onBackToSite: () => void }) {
   const [email, setEmail] = useState('');
@@ -69,6 +69,10 @@ export function StaffAccess({ onBackToSite }: { onBackToSite: () => void }) {
     setRole(null);
     setMessage('');
   };
+
+  if (role) {
+    return <StaffWorkspace role={role} onSignOut={() => { void handleSignOut(); }} onBackToSite={onBackToSite} />;
+  }
 
   return (
     <main id="main-content" className="flex min-h-[70vh] flex-1 items-center justify-center bg-[#F6F7F9] px-5 py-16">
