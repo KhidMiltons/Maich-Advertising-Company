@@ -204,16 +204,22 @@ alter table public.audit_log enable row level security;
 create trigger staff_directory_set_updated_at before update on public.staff_directory
 for each row execute function public.set_updated_at();
 
-create policy "Staff directory visible to operations and staff themselves"
+create policy "Staff directory visible to authorised staff"
 on public.staff_directory for select to authenticated
 using (
-  (select auth.jwt() -> 'app_metadata' ->> 'role') in ('admin','operations')
+  ((select auth.jwt()) -> 'app_metadata' ->> 'role') in ('admin','operations')
   or user_id = (select auth.uid())
 );
-create policy "Admins manage staff directory"
-on public.staff_directory for all to authenticated
-using ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
-with check ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+create policy "Admins add staff directory entries"
+on public.staff_directory for insert to authenticated
+with check (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin');
+create policy "Admins update staff directory entries"
+on public.staff_directory for update to authenticated
+using (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin')
+with check (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin');
+create policy "Admins remove staff directory entries"
+on public.staff_directory for delete to authenticated
+using (((select auth.jwt()) -> 'app_metadata' ->> 'role') = 'admin');
 
 -- Public website: only active screen listings are visible.
 create policy "Public read active screens" on public.screens
