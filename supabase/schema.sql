@@ -266,6 +266,11 @@ with check (
 );
 
 -- Installation records are private to the customer and authorised delivery staff.
+-- Admin and operations staff can create installation work orders.
+create policy "Operations staff create installation jobs" on public.installation_jobs
+for insert to authenticated
+with check ((select auth.jwt() -> 'app_metadata' ->> 'role') in ('admin','operations'));
+
 create policy "Clients read own installation jobs" on public.installation_jobs
 for select to authenticated using (client_user_id = (select auth.uid()));
 create policy "Authorised staff read installation jobs" on public.installation_jobs
