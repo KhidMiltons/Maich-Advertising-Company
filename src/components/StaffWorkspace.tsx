@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Activity, ClipboardList, Monitor, RefreshCw, ShieldCheck, Wrench } from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import { OperationsManagement } from './OperationsManagement';
 
 export type StaffRole = 'admin' | 'sales' | 'operations' | 'technician';
 
@@ -199,6 +200,8 @@ export function StaffWorkspace({ role, onSignOut, onBackToSite }: StaffWorkspace
           <div className="flex items-center justify-between border-b border-[#E2E6EC] px-5 py-4"><div><h2 className="font-semibold text-[#0B1018]">LED screen inventory</h2><p className="mt-1 text-xs text-slate-500">Company-owned inventory records.</p></div><Monitor className="h-5 w-5 text-slate-400" /></div>
           {loading ? <p className="px-5 py-8 text-sm text-slate-500">Loading screens…</p> : screens.length === 0 ? <p className="px-5 py-8 text-sm text-slate-500">No screens have been registered yet. Add verified inventory records before publishing them.</p> : <div className="divide-y divide-[#E2E6EC]">{screens.map((screen) => <div key={screen.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4"><div><p className="text-xs font-mono text-slate-500">{screen.code}</p><p className="mt-1 font-semibold text-[#0B1018]">{screen.name}</p><p className="mt-1 text-sm text-slate-600">{screen.corridor}, {screen.district}</p></div><span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">{screen.status}</span></div>)}</div>}
         </section>}
+
+        {canSeeScreens(role) && <OperationsManagement role={role} />}
 
         <div className="mt-8 flex items-center justify-between border-t border-[#E2E6EC] pt-5 text-sm text-slate-500">
           <span className="inline-flex items-center gap-2"><ShieldCheck className="h-4 w-4" /> Protected by database row-level security</span>
