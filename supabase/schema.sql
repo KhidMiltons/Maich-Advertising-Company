@@ -12,6 +12,17 @@ create table if not exists public.profiles (
   updated_at timestamptz not null default now()
 );
 
+create table if not exists public.staff_directory (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  full_name text not null check (char_length(full_name) between 1 and 160),
+  email text not null unique check (char_length(email) <= 254),
+  phone text check (phone is null or char_length(phone) <= 40),
+  role text not null check (role in ('admin','sales','operations','technician')),
+  is_active boolean not null default true,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
 create table if not exists public.screens (
   id uuid primary key default gen_random_uuid(),
   code text not null unique check (char_length(code) <= 40),
@@ -144,6 +155,7 @@ create table if not exists public.audit_log (
   created_at timestamptz not null default now()
 );
 
+create index if not exists staff_directory_role_active_idx on public.staff_directory(role, is_active);
 create index if not exists screens_status_category_idx on public.screens(status, category);
 create index if not exists campaign_requests_client_idx on public.campaign_requests(client_user_id, created_at desc);
 create index if not exists campaign_requests_status_idx on public.campaign_requests(status, created_at desc);
@@ -181,12 +193,27 @@ create trigger installation_jobs_set_updated_at before update on public.installa
 for each row execute function public.set_updated_at();
 
 alter table public.profiles enable row level security;
+alter table public.staff_directory enable row level security;
 alter table public.screens enable row level security;
 alter table public.campaign_requests enable row level security;
 alter table public.campaigns enable row level security;
 alter table public.service_requests enable row level security;
 alter table public.installation_jobs enable row level security;
 alter table public.audit_log enable row level security;
+
+create trigger staff_directory_set_updated_at before update on public.staff_directory
+for each row execute function public.set_updated_at();
+
+create policy "Staff directory visible to operations and staff themselves"
+on public.staff_directory for select to authenticated
+using (
+  (select auth.jwt() -> 'app_metadata' ->> 'role') in ('admin','operations')
+  or user_id = (select auth.uid())
+);
+create policy "Admins manage staff directory"
+on public.staff_directory for all to authenticated
+using ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
+with check ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
 
 -- Public website: only active screen listings are visible.
 create policy "Public read active screens" on public.screens
@@ -303,6 +330,7 @@ grant usage on schema public to anon, authenticated;
 grant select on public.screens to anon, authenticated;
 grant insert, update, delete on public.screens to authenticated;
 grant select, insert, update on public.profiles to authenticated;
+grant select, insert, update, delete on public.staff_directory to authenticated;
 grant select, insert, update on public.campaign_requests to anon, authenticated;
 grant select, insert, update on public.campaigns to authenticated;
 grant select, insert, update on public.service_requests to anon, authenticated;
