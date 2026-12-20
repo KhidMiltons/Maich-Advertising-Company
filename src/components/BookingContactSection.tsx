@@ -10,6 +10,7 @@ import {
 } from '../utils/pricing';
 import { validateBookingForm, validateTicketForm } from '../utils/validation';
 import { SafeImage } from './SafeImage';
+import { supabase } from '../lib/supabase';
 
 interface BookingContactSectionProps {
   screens: LedScreen[];
@@ -63,6 +64,8 @@ export function BookingContactSection({
   const [svcDescription, setSvcDescription] = useState('');
   const [svcErrors, setSvcErrors] = useState<Record<string, string>>({});
   const [serviceEmailUrl, setServiceEmailUrl] = useState<string | null>(null);
+  const [submissionMessage, setSubmissionMessage] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     if (preselectedScreenId && screens.some((s) => s.id === preselectedScreenId)) {
@@ -117,84 +120,84 @@ export function BookingContactSection({
     });
   }, [selectedScreen, slots, durationWeeks, includeVat]);
 
-  const handleCampaignSubmit = (e: React.FormEvent) => {
+  const handleCampaignSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedScreen || !estimate) return;
-
-    const result = validateBookingForm(
-      {
-        clientName,
-        contactPerson,
-        email,
-        phone,
-        brandTitle,
-        creativeHeadline,
-        screenId: selectedScreen.id,
-        slots,
-        durationWeeks,
-        startDate,
-      },
-      availableSlots,
-    );
-
-    if (!result.valid) {
-      setBookingErrors(result.errors);
+    const result = validateBookingForm({
+      clientName, contactPerson, email, phone, brandTitle, creativeHeadline,
+      screenId: selectedScreen.id, slots, durationWeeks, startDate,
+    }, availableSlots);
+    if (!result.valid) { setBookingErrors(result.errors); return; }
+    setBookingErrors({});
+    setSubmissionMessage('');
+    if (!supabase) {
+      setSubmissionMessage('Enquiry submission is temporarily unavailable. Please contact the Hadash Vision team directly.');
       return;
     }
-
-    setBookingErrors({});
-    const subject = `Campaign enquiry — ${brandTitle.trim()}`;
-    const body = [
-      'Hadash Vision campaign enquiry',
-      '',
-      `Company / client: ${clientName.trim()}`,
-      `Contact person: ${contactPerson.trim()}`,
-      `Email: ${email.trim()}`,
-      `Phone: ${phone.trim()}`,
-      `Campaign / brand: ${brandTitle.trim()}`,
-      `Creative headline: ${creativeHeadline.trim() || 'Not specified'}`,
-      `Screen: ${selectedScreen.name} (${selectedScreen.code})`,
-      `Preferred start date: ${startDate}`,
-      `Loop slots: ${slots}`,
-      `Duration: ${durationWeeks} weeks`,
-      `VAT included in estimate: ${includeVat ? 'Yes' : 'No'}`,
-      `Indicative total: ${formatKes(estimate.totalKes)}`,
-      `Estimated impressions: ${estimate.estimatedImpressions.toLocaleString('en-KE')}`,
-      `Notes: ${notes.trim() || 'None'}`,
-      '',
-      'Please confirm availability, final pricing and campaign terms.',
-    ].join('\n');
-    setCampaignEmailUrl(`mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
+    setIsSubmitting(true);
+    try {
+      const { data: authData } = await supabase.auth.getUser();
+      const { data, error } = await supabase.from('campaign_requests').insert({
+        client_user_id: authData.user?.id ?? null,
+        client_name: clientName.trim(),
+        contact_person: contactPerson.trim(),
+        email: email.trim(),
+        phone: phone.trim(),
+        brand_title: brandTitle.trim(),
+        creative_headline: [creativeHeadline.trim(), creativeSubline.trim()].filter(Boolean).join(' — ') || null,
+        screen_id: selectedScreen.id,
+        requested_slots: slots,
+        duration_weeks: durationWeeks,
+        requested_start_date: startDate,
+        include_vat: includeVat,
+        notes: notes.trim() || null,
+      }).select('reference_code').single();
+      if (error) throw error;
+      setSubmissionMessage('Your campaign enquiry has been received. Reference: ' + data.reference_code + '. The team will review availability and confirm a quote.');
+      setCampaignEmailUrl(null);
+    } catch (error) {
+      console.error('Campaign enquiry submission failed:', error);
+      setSubmissionMessage('We could not submit your enquiry just now. Please try again or contact the team directly.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  const handleTicketSubmit = (e: React.FormEvent) => {
+  const handleTicketSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const result = validateTicketForm({
-      clientName: svcName,
-      email: svcEmail,
-      phone: svcPhone,
-      screenLocation: svcLocation,
-      description: svcDescription,
+      clientName: svcName, email: svcEmail, phone: svcPhone,
+      screenLocation: svcLocation, description: svcDescription,
     });
-
-    if (!result.valid) {
-      setSvcErrors(result.errors);
+    if (!result.valid) { setSvcErrors(result.errors); return; }
+    setSvcErrors({});
+    setSubmissionMessage('');
+    if (!supabase) {
+      setSubmissionMessage('Enquiry submission is temporarily unavailable. Please contact the Hadash Vision team directly.');
       return;
     }
-
-    setSvcErrors({});
-    const subject = `${svcType} enquiry — ${svcName.trim()}`;
-    const body = [
-      'Hadash Vision service enquiry',
-      '',
-      `Service required: ${svcType}`,
-      `Name / organisation: ${svcName.trim()}`,
-      `Email: ${svcEmail.trim()}`,
-      `Phone: ${svcPhone.trim()}`,
-      `Site / screen location: ${svcLocation.trim()}`,
-      `Project details: ${svcDescription.trim()}`,
-    ].join('\n');
-    setServiceEmailUrl(`mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
+    setIsSubmitting(true);
+    try {
+      const { data: authData } = await supabase.auth.getUser();
+      const { data, error } = await supabase.from('service_requests').insert({
+        client_user_id: authData.user?.id ?? null,
+        client_name: svcName.trim(),
+        email: svcEmail.trim(),
+        phone: svcPhone.trim(),
+        service_type: svcType,
+        screen_location: svcLocation.trim(),
+        priority: 'Standard',
+        description: svcDescription.trim(),
+      }).select('reference_code').single();
+      if (error) throw error;
+      setSubmissionMessage('Your service enquiry has been received. Reference: ' + data.reference_code + '. Our team will contact you.');
+      setServiceEmailUrl(null);
+    } catch (error) {
+      console.error('Service enquiry submission failed:', error);
+      setSubmissionMessage('We could not submit your enquiry just now. Please try again or contact the team directly.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -240,6 +243,8 @@ export function BookingContactSection({
             LED Supply & Support
           </button>
         </div>
+
+        {submissionMessage && <p className="mt-4 rounded-md border border-[#D7E2EA] bg-white px-4 py-3 text-sm text-[#0B1018]" role="status" aria-live="polite">{submissionMessage}</p>}
 
         <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           {/* Left Form Column */}
@@ -527,6 +532,7 @@ export function BookingContactSection({
 
                   <button
                     type="submit"
+                    disabled={isSubmitting}
                     className="inline-flex h-11 w-full items-center justify-center rounded-md bg-[#0369A1] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#075985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] focus-visible:ring-offset-2 sm:w-auto"
                   >
                     Prepare campaign email
