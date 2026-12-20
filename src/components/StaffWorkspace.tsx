@@ -25,6 +25,7 @@ type ServiceRequest = {
   priority: string;
   description: string;
   status: string;
+  assigned_to: string | null;
   created_at: string;
 };
 
@@ -52,6 +53,7 @@ export function StaffWorkspace({ role, onSignOut, onBackToSite }: StaffWorkspace
   const [campaignRequests, setCampaignRequests] = useState<CampaignRequest[]>([]);
   const [serviceRequests, setServiceRequests] = useState<ServiceRequest[]>([]);
   const [screens, setScreens] = useState<ScreenRecord[]>([]);
+  const [technicians, setTechnicians] = useState<{user_id:string;full_name:string}[]>([]);
   const [loading, setLoading] = useState(true);
   const [workingId, setWorkingId] = useState<string | null>(null);
   const [message, setMessage] = useState('');
@@ -84,11 +86,18 @@ export function StaffWorkspace({ role, onSignOut, onBackToSite }: StaffWorkspace
       jobs.push((async () => {
         const { data, error } = await supabase
           .from('service_requests')
-          .select('id, reference_code, client_name, service_type, screen_location, priority, description, status, created_at')
+          .select('id, reference_code, client_name, service_type, screen_location, priority, description, status, assigned_to, created_at')
           .order('created_at', { ascending: false }).limit(100);
         if (error) throw error;
         setServiceRequests((data ?? []) as ServiceRequest[]);
       })());
+      if (role === 'admin' || role === 'operations') {
+        jobs.push((async () => {
+          const { data, error } = await supabase.from('staff_directory').select('user_id,full_name').eq('role','technician').eq('is_active',true).order('full_name');
+          if (error) throw error;
+          setTechnicians(data ?? []);
+        })());
+      } else setTechnicians([]);
     } else {
       setServiceRequests([]);
     }
@@ -138,6 +147,15 @@ export function StaffWorkspace({ role, onSignOut, onBackToSite }: StaffWorkspace
     } finally {
       setWorkingId(null);
     }
+  };
+
+  const assignService = async (request: ServiceRequest, assigned_to: string) => {
+    if (!supabase) return;
+    setWorkingId(request.id); setMessage('');
+    const { error } = await supabase.from('service_requests').update({ assigned_to: assigned_to || null }).eq('id', request.id);
+    if (error) { console.error(error); setMessage('Technician assignment failed.'); }
+    else { setMessage('Service request assignment saved.'); setRefreshKey(v => v + 1); }
+    setWorkingId(null);
   };
 
   const updateServiceStatus = async (request: ServiceRequest, status: 'In Progress' | 'Resolved') => {
@@ -193,7 +211,7 @@ export function StaffWorkspace({ role, onSignOut, onBackToSite }: StaffWorkspace
 
         {canSeeServices(role) && <section className="mt-6 rounded-lg border border-[#E2E6EC] bg-white">
           <div className="flex items-center justify-between border-b border-[#E2E6EC] px-5 py-4"><div><h2 className="font-semibold text-[#0B1018]">Service queue</h2><p className="mt-1 text-xs text-slate-500">Installation, supply and maintenance requests.</p></div><Wrench className="h-5 w-5 text-slate-400" /></div>
-          {loading ? <p className="px-5 py-8 text-sm text-slate-500">Loading service requests…</p> : serviceRequests.length === 0 ? <p className="px-5 py-8 text-sm text-slate-500">No service requests have been submitted yet.</p> : <div className="divide-y divide-[#E2E6EC]">{serviceRequests.map((item) => <div key={item.id} className="flex flex-wrap items-center justify-between gap-4 px-5 py-4"><div className="min-w-0 max-w-3xl"><p className="text-xs font-mono text-slate-500">{item.reference_code} · {item.priority}</p><p className="mt-1 font-semibold text-[#0B1018]">{item.service_type} — {item.client_name}</p><p className="mt-1 text-sm text-slate-600">{item.screen_location}</p><p className="mt-1 text-sm text-slate-500">{item.description}</p></div><div className="flex items-center gap-2"><span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">{item.status}</span>{item.status === 'Open' && <button type="button" disabled={workingId === item.id} onClick={() => void updateServiceStatus(item, 'In Progress')} className="h-9 rounded-md border border-[#E2E6EC] px-3 text-xs font-semibold text-[#0B1018] disabled:opacity-60">Start</button>}{item.status !== 'Resolved' && <button type="button" disabled={workingId === item.id} onClick={() => void updateServiceStatus(item, 'Resolved')} className="h-9 rounded-md bg-[#0B1018] px-3 text-xs font-semibold text-white disabled:opacity-60">Resolve</button>}</div></div>)}</div>}
+          {loading ? <p className="px-5 py-8 text-sm text-slate-500">Loading service requests…</p> : serviceRequests.length === 0 ? <p className="px-5 py-8 text-sm text-slate-500">No service requests have been submitted yet.</p> : <div className="divide-y divide-[#E2E6EC]">{serviceRequests.map((item) => <div key={item.id} className="flex flex-wrap items-center justify-between gap-4 px-5 py-4"><div className="min-w-0 max-w-3xl"><p className="text-xs font-mono text-slate-500">{item.reference_code} · {item.priority}</p><p className="mt-1 font-semibold text-[#0B1018]">{item.service_type} — {item.client_name}</p><p className="mt-1 text-sm text-slate-600">{item.screen_location}</p><p className="mt-1 text-sm text-slate-500">{item.description}</p></div><div className="flex flex-wrap items-center gap-2">{(role === 'admin' || role === 'operations') && <select aria-label={'Assign technician for ' + item.reference_code} className="h-9 rounded-md border border-[#E2E6EC] bg-white px-2 text-xs" value={item.assigned_to ?? ''} disabled={workingId === item.id} onChange={event => void assignService(item,event.target.value)}><option value="">Unassigned</option>{technicians.map(person => <option key={person.user_id} value={person.user_id}>{person.full_name}</option>)}</select>}<span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">{item.status}</span>{item.status === 'Open' && <button type="button" disabled={workingId === item.id} onClick={() => void updateServiceStatus(item, 'In Progress')} className="h-9 rounded-md border border-[#E2E6EC] px-3 text-xs font-semibold text-[#0B1018] disabled:opacity-60">Start</button>}{item.status !== 'Resolved' && <button type="button" disabled={workingId === item.id} onClick={() => void updateServiceStatus(item, 'Resolved')} className="h-9 rounded-md bg-[#0B1018] px-3 text-xs font-semibold text-white disabled:opacity-60">Resolve</button>}</div></div>)}</div>}
         </section>}
 
         {canSeeScreens(role) && <OperationsManagement role={role} />}
