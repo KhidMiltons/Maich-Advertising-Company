@@ -25,6 +25,7 @@ export function OperationsManagement({ role }: { role: Role }) {
   const [screens, setScreens] = useState<Screen[]>([]);
   const [jobs, setJobs] = useState<Job[]>([]);
   const [technicians, setTechnicians] = useState<Technician[]>([]);
+  const [staffDirectory, setStaffDirectory] = useState<Technician[]>([]);
   const [invite, setInvite] = useState({ full_name: '', email: '', phone: '', role: 'technician' });
   const [showScreen, setShowScreen] = useState(false);
   const [showJob, setShowJob] = useState(false);
@@ -40,12 +41,13 @@ export function OperationsManagement({ role }: { role: Role }) {
     const [s, j, staff] = await Promise.all([
       supabase.from('screens').select('id,code,name,corridor,district,category,status,weekly_rate_kes,pixel_pitch,dimensions_meters,brightness_nits,daily_impressions,spot_duration_sec,max_slots').order('name'),
       supabase.from('installation_jobs').select('id,reference_code,site_address,scope_of_work,scheduled_for,status,completion_notes,assigned_to').order('created_at', { ascending: false }),
-      supabase.from('staff_directory').select('user_id,full_name,email,role').eq('role','technician').eq('is_active',true).order('full_name'),
+      supabase.from('staff_directory').select('user_id,full_name,email,role').eq('is_active',true).order('full_name'),
     ]);
     if (s.error || j.error || staff.error) { console.error(s.error || j.error || staff.error); setMessage('Some operations records could not be loaded. Check your role permissions.'); return; }
     setScreens((s.data || []) as Screen[]);
     setJobs((j.data || []) as Job[]);
-    setTechnicians((staff.data || []) as Technician[]);
+    setStaffDirectory((staff.data || []) as Technician[]);
+    setTechnicians(((staff.data || []) as Technician[]).filter(person => person.role === 'technician'));
   }, [allowed]);
 
   useEffect(() => { void reload(); }, [reload]);
@@ -163,7 +165,7 @@ export function OperationsManagement({ role }: { role: Role }) {
 
     <div className='overflow-hidden rounded-lg border border-slate-200 bg-white'>
       <header className='flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-4'><div><h2 className='font-semibold text-[#0B1018]'>Staff directory</h2><p className='mt-1 text-xs text-slate-500'>Technicians available for work assignment.</p></div></header>
-      {technicians.length === 0 ? <p className='px-5 py-5 text-sm text-slate-500'>No active technicians have been added yet.</p> : <div className='divide-y divide-slate-200'>{technicians.map(t => <div key={t.user_id} className='flex flex-wrap justify-between gap-2 px-5 py-3'><div><p className='text-sm font-semibold'>{t.full_name}</p><p className='text-xs text-slate-500'>{t.email}</p></div><span className='text-xs text-slate-500'>Technician</span></div>)}</div>}
+      {staffDirectory.length === 0 ? <p className='px-5 py-5 text-sm text-slate-500'>No active staff accounts have been added yet.</p> : <div className='divide-y divide-slate-200'>{staffDirectory.map(t => <div key={t.user_id} className='flex flex-wrap justify-between gap-2 px-5 py-3'><div><p className='text-sm font-semibold'>{t.full_name}</p><p className='text-xs text-slate-500'>{t.email}</p></div><span className='text-xs capitalize text-slate-500'>{t.role}</span></div>)}</div>}
       {role === 'admin' && <form onSubmit={inviteStaff} className='grid gap-3 border-t border-slate-200 p-5 sm:grid-cols-2 lg:grid-cols-4'>
         <div className='sm:col-span-2 lg:col-span-4'><h3 className='text-sm font-semibold'>Invite a staff member</h3><p className='mt-1 text-xs text-slate-500'>The invitation email is sent by Supabase. Administrator access is assigned separately by the company owner.</p></div>
         <label className='text-xs font-semibold'>Full name<input required maxLength={160} className={input} value={invite.full_name} onChange={e => setInvite({...invite,full_name:e.target.value})}/></label>
