@@ -248,18 +248,42 @@ for insert to authenticated
 with check (client_user_id = (select auth.uid()) and status = 'Open' and assigned_to is null);
 create policy "Clients read own service enquiries" on public.service_requests
 for select to authenticated using (client_user_id = (select auth.uid()));
-create policy "Service staff manage service enquiries" on public.service_requests
-for all to authenticated
-using ((select auth.jwt() -> 'app_metadata' ->> 'role') in ('admin','operations','technician'))
-with check ((select auth.jwt() -> 'app_metadata' ->> 'role') in ('admin','operations','technician'));
+create policy "Authorised staff read service enquiries" on public.service_requests
+for select to authenticated
+using (
+  (select auth.jwt() -> 'app_metadata' ->> 'role') in ('admin','operations')
+  or ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'technician' and assigned_to = (select auth.uid()))
+);
+create policy "Authorised staff update service enquiries" on public.service_requests
+for update to authenticated
+using (
+  (select auth.jwt() -> 'app_metadata' ->> 'role') in ('admin','operations')
+  or ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'technician' and assigned_to = (select auth.uid()))
+)
+with check (
+  (select auth.jwt() -> 'app_metadata' ->> 'role') in ('admin','operations')
+  or ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'technician' and assigned_to = (select auth.uid()))
+);
 
 -- Installation records are private to the customer and authorised delivery staff.
 create policy "Clients read own installation jobs" on public.installation_jobs
 for select to authenticated using (client_user_id = (select auth.uid()));
-create policy "Delivery staff manage installation jobs" on public.installation_jobs
-for all to authenticated
-using ((select auth.jwt() -> 'app_metadata' ->> 'role') in ('admin','operations','technician'))
-with check ((select auth.jwt() -> 'app_metadata' ->> 'role') in ('admin','operations','technician'));
+create policy "Authorised staff read installation jobs" on public.installation_jobs
+for select to authenticated
+using (
+  (select auth.jwt() -> 'app_metadata' ->> 'role') in ('admin','operations')
+  or ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'technician' and assigned_to = (select auth.uid()))
+);
+create policy "Authorised staff update installation jobs" on public.installation_jobs
+for update to authenticated
+using (
+  (select auth.jwt() -> 'app_metadata' ->> 'role') in ('admin','operations')
+  or ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'technician' and assigned_to = (select auth.uid()))
+)
+with check (
+  (select auth.jwt() -> 'app_metadata' ->> 'role') in ('admin','operations')
+  or ((select auth.jwt() -> 'app_metadata' ->> 'role') = 'technician' and assigned_to = (select auth.uid()))
+);
 
 -- Audit history is restricted to administrators.
 create policy "Admins read audit history" on public.audit_log
