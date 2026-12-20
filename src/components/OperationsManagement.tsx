@@ -11,8 +11,9 @@ type Screen = {
 };
 type Job = {
   id: string; reference_code: string; site_address: string; scope_of_work: string;
-  scheduled_for: string | null; status: string; completion_notes: string | null;
+  scheduled_for: string | null; status: string; completion_notes: string | null; assigned_to: string | null;
 };
+type Technician = { user_id: string; full_name: string; email: string; role: string };
 const categories = ['Outdoor Billboard', 'Urban Facade', 'Indoor Stage', 'Retail & Corner'];
 const input = 'mt-1 h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm';
 const button = 'inline-flex h-10 items-center gap-2 rounded-md bg-[#0B1018] px-4 text-sm font-semibold text-white disabled:opacity-60';
@@ -23,6 +24,8 @@ export function OperationsManagement({ role }: { role: Role }) {
   const allowed = role === 'admin' || role === 'operations';
   const [screens, setScreens] = useState<Screen[]>([]);
   const [jobs, setJobs] = useState<Job[]>([]);
+  const [technicians, setTechnicians] = useState<Technician[]>([]);
+  const [invite, setInvite] = useState({ full_name: '', email: '', phone: '', role: 'technician' });
   const [showScreen, setShowScreen] = useState(false);
   const [showJob, setShowJob] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -34,13 +37,15 @@ export function OperationsManagement({ role }: { role: Role }) {
 
   const reload = useCallback(async () => {
     if (!supabase || !allowed) return;
-    const [s, j] = await Promise.all([
+    const [s, j, staff] = await Promise.all([
       supabase.from('screens').select('id,code,name,corridor,district,category,status,weekly_rate_kes,pixel_pitch,dimensions_meters,brightness_nits,daily_impressions,spot_duration_sec,max_slots').order('name'),
-      supabase.from('installation_jobs').select('id,reference_code,site_address,scope_of_work,scheduled_for,status,completion_notes').order('created_at', { ascending: false }),
+      supabase.from('installation_jobs').select('id,reference_code,site_address,scope_of_work,scheduled_for,status,completion_notes,assigned_to').order('created_at', { ascending: false }),
+      supabase.from('staff_directory').select('user_id,full_name,email,role').eq('role','technician').eq('is_active',true).order('full_name'),
     ]);
-    if (s.error || j.error) { console.error(s.error || j.error); setMessage('Some operations records could not be loaded. Check your role permissions.'); return; }
+    if (s.error || j.error || staff.error) { console.error(s.error || j.error || staff.error); setMessage('Some operations records could not be loaded. Check your role permissions.'); return; }
     setScreens((s.data || []) as Screen[]);
     setJobs((j.data || []) as Job[]);
+    setTechnicians((staff.data || []) as Technician[]);
   }, [allowed]);
 
   useEffect(() => { void reload(); }, [reload]);
@@ -101,6 +106,22 @@ export function OperationsManagement({ role }: { role: Role }) {
     if (error) { console.error(error); setMessage('Screen status update failed.'); } else { setMessage('Screen status updated.'); await reload(); }
   };
 
+  const assignJob = async (id: string, assigned_to: string) => {
+    if (!supabase) return;
+    const { error } = await supabase.from('installation_jobs').update({ assigned_to: assigned_to || null }).eq('id', id);
+    if (error) { console.error(error); setMessage('Technician assignment failed.'); } else { setMessage('Technician assignment saved.'); await reload(); }
+  };
+
+  const inviteStaff = async (e: React.FormEvent) => {
+    e.preventDefault(); if (!supabase) return;
+    setBusy(true); setMessage('');
+    const { data, error } = await supabase.functions.invoke('staff-admin', { body: invite });
+    setBusy(false);
+    if (error || data?.error) { console.error(error || data?.error); setMessage(data?.error || 'Staff invitation failed.'); return; }
+    setMessage('Invitation sent to ' + invite.email + '.');
+    setInvite({ full_name: '', email: '', phone: '', role: 'technician' }); await reload();
+  };
+
   const changeJob = async (id: string, status: string) => {
     if (!supabase) return;
     setBusy(true);
@@ -141,6 +162,19 @@ export function OperationsManagement({ role }: { role: Role }) {
     </div>
 
     <div className='overflow-hidden rounded-lg border border-slate-200 bg-white'>
+      <header className='flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-4'><div><h2 className='font-semibold text-[#0B1018]'>Staff directory</h2><p className='mt-1 text-xs text-slate-500'>Technicians available for work assignment.</p></div></header>
+      {technicians.length === 0 ? <p className='px-5 py-5 text-sm text-slate-500'>No active technicians have been added yet.</p> : <div className='divide-y divide-slate-200'>{technicians.map(t => <div key={t.user_id} className='flex flex-wrap justify-between gap-2 px-5 py-3'><div><p className='text-sm font-semibold'>{t.full_name}</p><p className='text-xs text-slate-500'>{t.email}</p></div><span className='text-xs text-slate-500'>Technician</span></div>)}</div>}
+      {role === 'admin' && <form onSubmit={inviteStaff} className='grid gap-3 border-t border-slate-200 p-5 sm:grid-cols-2 lg:grid-cols-4'>
+        <div className='sm:col-span-2 lg:col-span-4'><h3 className='text-sm font-semibold'>Invite a staff member</h3><p className='mt-1 text-xs text-slate-500'>The invitation email is sent by Supabase. Administrator access is assigned separately by the company owner.</p></div>
+        <label className='text-xs font-semibold'>Full name<input required maxLength={160} className={input} value={invite.full_name} onChange={e => setInvite({...invite,full_name:e.target.value})}/></label>
+        <label className='text-xs font-semibold'>Work email<input required type='email' maxLength={254} className={input} value={invite.email} onChange={e => setInvite({...invite,email:e.target.value})}/></label>
+        <label className='text-xs font-semibold'>Phone (optional)<input maxLength={40} className={input} value={invite.phone} onChange={e => setInvite({...invite,phone:e.target.value})}/></label>
+        <label className='text-xs font-semibold'>Role<select className={input} value={invite.role} onChange={e => setInvite({...invite,role:e.target.value})}><option value='technician'>Technician</option><option value='operations'>Operations</option><option value='sales'>Sales</option></select></label>
+        <div className='sm:col-span-2 lg:col-span-4'><button disabled={busy} className={button}> {busy ? 'Sending invitation…' : 'Invite staff member'}</button></div>
+      </form>}
+    </div>
+
+    <div className='overflow-hidden rounded-lg border border-slate-200 bg-white'>
       <header className='flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-4'><div><h2 className='font-semibold text-[#0B1018]'>Installation jobs</h2><p className='mt-1 text-xs text-slate-500'>Create work orders and track them through completion.</p></div><button type='button' className={button} onClick={() => setShowJob(!showJob)}><Wrench className='h-4 w-4' /> New job</button></header>
       {showJob && <form onSubmit={addJob} className='grid gap-3 border-b border-slate-200 p-5 sm:grid-cols-2'>
         <label className='text-xs font-semibold'>Site address<input required maxLength={500} className={input} value={job.site_address} onChange={e => setJob({ ...job, site_address: e.target.value })} /></label>
@@ -151,7 +185,7 @@ export function OperationsManagement({ role }: { role: Role }) {
       </form>}
       {jobs.length === 0 ? <p className='px-5 py-7 text-sm text-slate-500'>No installation jobs created yet.</p> : <div className='divide-y divide-slate-200'>{jobs.map(j => <div key={j.id} className='flex flex-wrap items-start justify-between gap-3 px-5 py-4'>
         <div className='max-w-3xl'><p className='text-xs font-mono text-slate-500'>{j.reference_code} · {j.status}</p><p className='mt-1 font-semibold'>{j.site_address}</p><p className='mt-1 text-sm text-slate-600'>{j.scope_of_work}</p>{j.scheduled_for && <p className='mt-1 text-xs text-slate-500'>{new Date(j.scheduled_for).toLocaleString()}</p>}{j.completion_notes && <p className='mt-2 rounded bg-slate-50 p-2 text-xs text-slate-600'>Completion: {j.completion_notes}</p>}</div>
-        <div className='flex flex-wrap items-center gap-2'>{j.status === 'Requested' && <button type='button' className={button} onClick={() => void changeJob(j.id, 'Approved')}>Approve</button>}{j.status === 'Approved' && <button type='button' className={button} onClick={() => void changeJob(j.id, 'Scheduled')}>Schedule</button>}{j.status === 'Scheduled' && <button type='button' className={button} onClick={() => void changeJob(j.id, 'In Progress')}>Start work</button>}{j.status === 'In Progress' && <div className='flex flex-col gap-2'><textarea aria-label='Completion notes' maxLength={4000} placeholder='Add completion notes before closing' className='min-h-16 rounded-md border border-slate-300 p-2 text-xs' value={completionDrafts[j.id] ?? ''} onChange={e => setCompletionDrafts(prev => ({ ...prev, [j.id]: e.target.value }))} /><button type='button' disabled={busy || !(completionDrafts[j.id] || '').trim()} className={button} onClick={() => void changeJob(j.id, 'Completed')}><Check className='h-4 w-4' /> Complete job</button></div>}{!['Completed', 'Cancelled'].includes(j.status) && <button type='button' disabled={busy} className='h-10 rounded-md border border-slate-300 px-3 text-xs font-semibold' onClick={() => void changeJob(j.id, 'Cancelled')}>Cancel</button>}</div>
+        <div className='flex flex-wrap items-center gap-2'><select aria-label={'Assign technician for ' + j.reference_code} className='h-9 rounded-md border border-slate-300 bg-white px-2 text-xs' value={j.assigned_to || ''} onChange={e => void assignJob(j.id,e.target.value)}><option value=''>Unassigned</option>{technicians.map(t => <option key={t.user_id} value={t.user_id}>{t.full_name}</option>)}</select>{j.status === 'Requested' && <button type='button' className={button} onClick={() => void changeJob(j.id, 'Approved')}>Approve</button>}{j.status === 'Approved' && <button type='button' className={button} onClick={() => void changeJob(j.id, 'Scheduled')}>Schedule</button>}{j.status === 'Scheduled' && <button type='button' className={button} onClick={() => void changeJob(j.id, 'In Progress')}>Start work</button>}{j.status === 'In Progress' && <div className='flex flex-col gap-2'><textarea aria-label='Completion notes' maxLength={4000} placeholder='Add completion notes before closing' className='min-h-16 rounded-md border border-slate-300 p-2 text-xs' value={completionDrafts[j.id] ?? ''} onChange={e => setCompletionDrafts(prev => ({ ...prev, [j.id]: e.target.value }))} /><button type='button' disabled={busy || !(completionDrafts[j.id] || '').trim()} className={button} onClick={() => void changeJob(j.id, 'Completed')}><Check className='h-4 w-4' /> Complete job</button></div>}{!['Completed', 'Cancelled'].includes(j.status) && <button type='button' disabled={busy} className='h-10 rounded-md border border-slate-300 px-3 text-xs font-semibold' onClick={() => void changeJob(j.id, 'Cancelled')}>Cancel</button>}</div>
       </div>)}</div>}
     </div>
   </section>;
