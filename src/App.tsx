@@ -13,7 +13,7 @@ import type { AppView, LedScreen } from './types/domain';
 export default function App() {
   const store = useHadashStore();
 
-  const [activeView, setActiveView] = useState<AppView>('site');
+  const [activeView, setActiveView] = useState<AppView>(() => new URLSearchParams(window.location.search).get('view') === 'staff' ? 'console' : 'site');
   const [inspectedScreen, setInspectedScreen] = useState<LedScreen | null>(null);
   const [preselectedScreenId, setPreselectedScreenId] = useState<string | undefined>(undefined);
   const [preselectedMode, setPreselectedMode] = useState<'campaign' | 'service' | undefined>(
