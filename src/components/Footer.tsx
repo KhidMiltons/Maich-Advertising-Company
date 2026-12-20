@@ -68,6 +68,15 @@ export function Footer({ onNavigateView, onJumpToSection }: FooterProps) {
                   Contact
                 </button>
               </li>
+              <li className="pt-2">
+                <button
+                  type="button"
+                  onClick={() => onNavigateView('staff')}
+                  className="text-sky-400 hover:text-white"
+                >
+                  Staff Access
+                </button>
+              </li>
             </ul>
           </div>
 
