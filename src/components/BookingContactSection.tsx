@@ -137,7 +137,7 @@ export function BookingContactSection({
     setIsSubmitting(true);
     try {
       const { data: authData } = await supabase.auth.getUser();
-      const { data, error } = await supabase.from('campaign_requests').insert({
+      const { error } = await supabase.from('campaign_requests').insert({
         client_user_id: authData.user?.id ?? null,
         client_name: clientName.trim(),
         contact_person: contactPerson.trim(),
@@ -151,9 +151,9 @@ export function BookingContactSection({
         requested_start_date: startDate,
         include_vat: includeVat,
         notes: notes.trim() || null,
-      }).select('reference_code').single();
+      });
       if (error) throw error;
-      setSubmissionMessage('Your campaign enquiry has been received. Reference: ' + data.reference_code + '. The team will review availability and confirm a quote.');
+      setSubmissionMessage('Your campaign enquiry has been received. The team will review availability and confirm a quote.');
       setCampaignEmailUrl(null);
     } catch (error) {
       console.error('Campaign enquiry submission failed:', error);
@@ -179,7 +179,7 @@ export function BookingContactSection({
     setIsSubmitting(true);
     try {
       const { data: authData } = await supabase.auth.getUser();
-      const { data, error } = await supabase.from('service_requests').insert({
+      const { error } = await supabase.from('service_requests').insert({
         client_user_id: authData.user?.id ?? null,
         client_name: svcName.trim(),
         email: svcEmail.trim(),
@@ -188,9 +188,9 @@ export function BookingContactSection({
         screen_location: svcLocation.trim(),
         priority: 'Standard',
         description: svcDescription.trim(),
-      }).select('reference_code').single();
+      });
       if (error) throw error;
-      setSubmissionMessage('Your service enquiry has been received. Reference: ' + data.reference_code + '. Our team will contact you.');
+      setSubmissionMessage('Your service enquiry has been received. Our team will contact you.');
       setServiceEmailUrl(null);
     } catch (error) {
       console.error('Service enquiry submission failed:', error);
