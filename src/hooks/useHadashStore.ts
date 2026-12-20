@@ -1,5 +1,5 @@
-import { useCallback, useState } from 'react';
-import { INITIAL_CAMPAIGNS, INITIAL_SCREENS, INITIAL_TICKETS } from '../data/seedData';
+import { useCallback, useEffect, useState } from 'react';
+import { supabase } from '../lib/supabase';
 import type {
   Campaign,
   CampaignStatus,
@@ -10,12 +10,43 @@ import type {
 } from '../types/domain';
 import { generateReferenceCode } from '../utils/pricing';
 
+function mapScreen(row: Record<string, unknown>): LedScreen {
+  return {
+    id: String(row.id), code: String(row.code ?? ''), name: String(row.name ?? ''),
+    corridor: String(row.corridor ?? ''), district: String(row.district ?? ''),
+    category: row.category as LedScreen['category'], status: row.status as LedScreen['status'],
+    pixelPitch: String(row.pixel_pitch ?? ''), dimensionsMeters: String(row.dimensions_meters ?? ''),
+    resolutionPx: String(row.resolution_px ?? ''), brightnessNits: Number(row.brightness_nits ?? 0),
+    brightnessLevelPct: 85, refreshRateHz: 3840,
+    dailyImpressions: Number(row.daily_impressions ?? 0), weeklyRateKes: Number(row.weekly_rate_kes ?? 0),
+    spotDurationSec: Number(row.spot_duration_sec ?? 15), maxSlots: Number(row.max_slots ?? 1),
+    operatingHours: String(row.operating_hours ?? ''), facingDirection: String(row.facing_direction ?? ''),
+    imageUrl: row.image_url ? String(row.image_url) : undefined,
+    imageAlt: String(row.image_alt ?? row.name ?? 'LED screen'),
+    specNotes: String(row.spec_notes ?? ''), installedAt: row.installed_at ? String(row.installed_at) : '',
+  };
+}
+
 export function useHadashStore() {
-  const [screens, setScreens] = useState<LedScreen[]>(INITIAL_SCREENS);
+  const [screens, setScreens] = useState<LedScreen[]>([]);
   // Enquiry records stay in memory only until the secure backend is connected.
   // Do not persist visitor contact details in public-browser localStorage.
-  const [campaigns, setCampaigns] = useState<Campaign[]>(INITIAL_CAMPAIGNS);
-  const [tickets, setTickets] = useState<ServiceTicket[]>(INITIAL_TICKETS);
+  const [campaigns, setCampaigns] = useState<Campaign[]>([]);
+  const [tickets, setTickets] = useState<ServiceTicket[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    if (!supabase) return;
+    void supabase.from('screens')
+      .select('id, code, name, corridor, district, category, status, pixel_pitch, dimensions_meters, resolution_px, brightness_nits, daily_impressions, weekly_rate_kes, spot_duration_sec, max_slots, operating_hours, facing_direction, image_url, image_alt, spec_notes, installed_at')
+      .eq('status', 'Active').order('name')
+      .then(({ data, error }) => {
+        if (!active) return;
+        if (error) { console.error('Unable to load public screen inventory:', error.message); return; }
+        setScreens((data ?? []).map((row) => mapScreen(row as Record<string, unknown>)));
+      });
+    return () => { active = false; };
+  }, []);
 
   const addCampaign = useCallback(
     (
@@ -107,9 +138,9 @@ export function useHadashStore() {
   }, []);
 
   const resetDemoData = useCallback(() => {
-    setScreens(INITIAL_SCREENS);
-    setCampaigns(INITIAL_CAMPAIGNS);
-    setTickets(INITIAL_TICKETS);
+    setScreens([]);
+    setCampaigns([]);
+    setTickets([]);
   }, []);
 
   return {
